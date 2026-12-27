@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>cool-poetry 小诗仙 — 面向 6–12 岁孩子的 AI 古诗学习陪伴应用 · easy12138s</title>
+  <meta name="description" content="cool-poetry（小诗仙）：面向 6–12 岁孩子的 AI 古诗学习陪伴应用。FastAPI + SSE 流式对话，PoetAgent 通过 SkillDetector 在 chat / game / learning 三种技能间切换，支持飞花令、诗词接龙与个性化学习推荐。">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="cool-poetry 小诗仙 — 面向 6–12 岁孩子的 AI 古诗学习陪伴应用。">
+  <meta property="og:description" content="结合大语言模型与儿童教育理念的 AI 古诗学习系统：对话、诗词游戏、每日推荐与学习画像。">
+  <meta property="og:url" content="https://easy12138s.github.io/projects/cool-poetry/">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body id="top">
+  <div class="grain" aria-hidden="true"></div>
+  <div class="spotlight" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="brand" href="/">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-name">EASY12138S</span>
+    </a>
+    <nav class="nav" aria-label="主导航">
+      <a class="is-active" href="/projects/" aria-current="true"><span class="nav-idx">01</span> WORK</a>
+      <a href="/about/"><span class="nav-idx">02</span> ABOUT</a>
+    </nav>
+    <a class="topbar-gh" href="https://github.com/easy12138s" target="_blank" rel="noopener">GITHUB ↗</a>
+  </header>
+
+  <main>
+    <header class="detail-head">
+      <nav class="crumbs" aria-label="面包屑">
+        <a href="/">HOME</a><span class="sep">/</span><a href="/projects/">WORK</a><span class="sep">/</span><span class="cur">COOL-POETRY</span>
+      </nav>
+
+      <div class="detail-kicker">
+        <span class="proj-badge subtle">04 / AI COMPANION</span>
+        <span>PYTHON</span><span>2026</span><span>★ 1</span><span>小诗仙</span><span>REFACTORING</span>
+      </div>
+
+      <h1 class="detail-title">COOL-POETRY<i class="dot">.</i></h1>
+      <p class="detail-tagline">小诗仙 — 陪 6–12 岁的孩子，把古诗词学成一件好玩的事。</p>
+
+      <div class="detail-actions">
+        <a class="btn" href="https://github.com/easy12138s/cool-poetry" target="_blank" rel="noopener">VIEW ON GITHUB <span>↗</span></a>
+        <a class="btn btn-ghost" href="#what">WHAT IT IS <span>↓</span></a>
+      </div>
+
+      <div class="detail-banner">
+        <div><span class="k">AUDIENCE</span><span class="v">6–12 岁</span></div>
+        <div><span class="k">ROLE</span><span class="v">AI 诗仙伙伴</span></div>
+        <div><span class="k">SURFACE</span><span class="v">SSE 对话 API</span></div>
+        <div><span class="k">SKILLS</span><span class="v accent">3 种</span></div>
+      </div>
+    </header>
+
+    <div class="detail-layout">
+      <aside class="detail-side" aria-label="页面导航与项目信息">
+        <div class="side-block">
+          <span class="side-key">ON THIS PAGE</span>
+          <nav class="toc">
+            <a href="#what"><span>01</span> 小诗仙是什么</a>
+            <a href="#highlights"><span>02</span> 核心亮点</a>
+            <a href="#architecture"><span>03</span> Agent 架构</a>
+            <a href="#stack"><span>04</span> 技术栈</a>
+            <a href="#api"><span>05</span> 接口与数据</a>
+            <a href="#roadmap"><span>06</span> 进展与路线图</a>
+          </nav>
+        </div>
+        <div class="side-block">
+          <span class="side-key">INFO</span>
+          <dl class="meta-list">
+            <div><dt>TYPE</dt><dd>儿童 AI 古诗学习陪伴应用</dd></div>
+            <div><dt>CODE</dt><dd>feat/agent-skill-system 分支</dd></div>
+            <div><dt>STATUS</dt><dd>基础架构 / 对话 / 查询 / 画像已完成，重构中</dd></div>
+            <div><dt>REPO</dt><dd><a href="https://github.com/easy12138s/cool-poetry" target="_blank" rel="noopener">easy12138s/cool-poetry ↗</a></dd></div>
+          </dl>
+        </div>
+        <div class="side-block">
+          <span class="side-key">KEYWORDS</span>
+          <ul class="chips mono"><li>Skill Routing</li><li>SSE Streaming</li><li>PoetAgent</li><li>User Profile</li><li>Long-term Memory</li></ul>
+        </div>
+      </aside>
+
+      <article class="detail-body">
+
+        <!-- 01 WHAT -->
+        <section class="d-sec" id="what">
+          <div class="d-sec-head"><span class="d-num">01</span><h2>WHAT IS <span class="outline">XIAOSHIXIAN</span></h2></div>
+          <p class="d-lead">一个面向 6–12 岁孩子的 AI 古诗学习陪伴应用：以「小诗仙」这个亲切的 AI 角色，通过对话、游戏和故事激发孩子对古诗词的兴趣。</p>
+          <p class="d-p">
+            它不是又一个「搜诗 + 背诗」的工具。小诗仙把大语言模型与儿童教育理念放在一起：
+            用孩子听得懂的语言解释一首诗在讲什么，在孩子答错时换个更简单的方式再讲一遍，
+            顺着孩子今天的心情、天气和最近学过的诗，自然地引出下一首该读的作品。
+          </p>
+          <p class="d-p">
+            项目在形态上规划了多终端：现在落地的是后端对话系统；语音交互、智能硬件终端与家长端仍在路线图上。
+          </p>
+        </section>
+
+        <!-- 02 HIGHLIGHTS -->
+        <section class="d-sec" id="highlights">
+          <div class="d-sec-head"><span class="d-num">02</span><h2>KEY <span class="outline">FEATURES</span></h2></div>
+          <div class="cap-grid">
+            <div class="cap-card">
+              <span class="cap-idx">FEATURE / 01</span>
+              <h3>智能对话</h3>
+              <p>大语言模型驱动的「小诗仙」，用儿童友好的语言解释诗词含义与意境，语气亲切、回复简短，适合孩子的注意力节奏。</p>
+            </div>
+            <div class="cap-card">
+              <span class="cap-idx">FEATURE / 02</span>
+              <h3>诗词游戏</h3>
+              <p>在对话中切换成游戏技能：飞花令、诗词接龙、填空等玩法由独立技能承载，带各自的提示词扩展与状态钩子。</p>
+            </div>
+            <div class="cap-card">
+              <span class="cap-idx">FEATURE / 03</span>
+              <h3>个性化推荐</h3>
+              <p>结合孩子的年龄、兴趣、已学诗词与掌握程度推荐唐诗、宋词、元曲；learning 技能生成「今日推荐」式的每日学习安排。</p>
+            </div>
+            <div class="cap-card">
+              <span class="cap-idx">FEATURE / 04</span>
+              <h3>场景感知</h3>
+              <p>感知天气、时间与季节，在合适的时机推荐应景的诗词；场景信息进入上下文，让对话更贴近孩子当下的生活。</p>
+            </div>
+            <div class="cap-card">
+              <span class="cap-idx">FEATURE / 05</span>
+              <h3>学习档案与画像</h3>
+              <p>记录学习进度、兴趣偏好与互动轨迹；对话结束后异步总结，沉淀为长期画像，供后续推荐与对话使用。</p>
+            </div>
+            <div class="cap-card">
+              <span class="cap-idx">FEATURE / 06</span>
+              <h3>多终端规划</h3>
+              <p>除当前后端能力外，规划了 Web、小程序与智能硬件等多终端形态，硬件侧设想为语音唤醒「小诗仙」的陪伴设备。</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 03 ARCHITECTURE -->
+        <section class="d-sec" id="architecture">
+          <div class="d-sec-head"><span class="d-num">03</span><h2>AGENT <span class="outline">ARCHITECTURE</span></h2></div>
+          <p class="d-p">
+            核心是一个带<strong>技能路由</strong>的对话 Agent：请求从 FastAPI 进入，先校验设备与用户身份，
+            交给 <code class="inline">PoetAgent</code>；<code class="inline">SkillDetector</code> 根据对话信号在三种技能间切换，
+            每种技能只拿到自己需要的提示词、上下文与工具白名单。
+          </p>
+
+          <div class="arch-map" role="img" aria-label="cool-poetry Agent 架构示意">
+            <div class="arch-row">
+              <span class="arch-row-label">REQUEST</span>
+              <div class="arch-nodes">
+                <div class="arch-node hot"><b>POST /api/v1/chat</b><span>device_id · user_id · message · stream</span></div>
+                <div class="arch-node"><b>UserAuthMiddleware</b><span>校验 user_id + device_id</span></div>
+                <div class="arch-node"><b>SSE 流式输出</b><span>stream=true</span></div>
+              </div>
+            </div>
+            <div class="arch-arrow">↓</div>
+            <div class="arch-row">
+              <span class="arch-row-label">AGENT</span>
+              <div class="arch-nodes">
+                <div class="arch-node hot"><b>PoetAgent</b><span>agent/executor.py · 继承 BaseAgent</span></div>
+                <div class="arch-node"><b>BaseAgent</b><span>从 DB 加载配置 / 系统提示词 / 工具权限</span></div>
+                <div class="arch-node"><b>SkillDetector</b><span>按信号切换技能 · 技能状态钩子</span></div>
+              </div>
+            </div>
+            <div class="arch-arrow">↓ 3 个技能，各自带提示词扩展与工具白名单</div>
+            <div class="arch-row">
+              <span class="arch-row-label">SKILLS</span>
+              <div class="arch-nodes">
+                <div class="arch-node hot"><b>chat</b><span>自由对话 · 讲诗 · 答疑</span></div>
+                <div class="arch-node hot"><b>game</b><span>飞花令 · 诗词接龙 · 填空</span></div>
+                <div class="arch-node hot"><b>learning</b><span>每日学习推荐</span></div>
+              </div>
+            </div>
+            <div class="arch-arrow">↓ 上下文与工具</div>
+            <div class="arch-row">
+              <span class="arch-row-label">CONTEXT</span>
+              <div class="arch-nodes">
+                <div class="arch-node"><b>ContextManager</b><span>短期消息窗口（max 50）· 场景 · 任务状态 · 历史/画像加载</span></div>
+                <div class="arch-node"><b>ToolRegistry</b><span>6 个工具：查诗 / 详情 / 画像 / 进度 / 活动状态</span></div>
+                <div class="arch-node"><b>SummarizerAgent</b><span>异步总结 → 摘要 / 实体 / 情感 / 画像更新</span></div>
+              </div>
+            </div>
+            <div class="arch-arrow">↓ 模型与存储</div>
+            <div class="arch-row">
+              <span class="arch-row-label">INFRA</span>
+              <div class="arch-nodes">
+                <div class="arch-node"><b>通义千问</b><span>阿里云百炼 compatible-mode · qwen-plus</span></div>
+                <div class="arch-node hot"><b>MySQL 5.7</b><span>SQLAlchemy 2 (async) · aiomysql / PyMySQL</span></div>
+              </div>
+            </div>
+          </div>
+          <p class="arch-caption">BACKEND/APP — FastAPI 应用（小诗仙 API v0.1.0）· lifespan 初始化 ConfigManager · CORS · 受保护路由挂载 /api/v1</p>
+
+          <div class="sub-head" style="margin-top:26px;">
+            <span class="sub-idx">SKILLS</span>
+            <h3 class="sub-title">技能路由怎么切</h3>
+          </div>
+          <p class="d-p" style="margin-top:16px;">三种技能不是三个独立服务，而是同一对话循环里的三套行为配置：</p>
+          <div class="pill-row">
+            <span class="pill-item on">CHAT · 自由对话</span>
+            <span class="pill-item on">GAME · 飞花令 / 接龙 / 填空</span>
+            <span class="pill-item on">LEARNING · 每日推荐</span>
+          </div>
+          <ul class="d-list">
+            <li><strong>激活 / 退出信号</strong>：<code class="inline">SkillDetector</code> 根据关键词与上下文信号判断进入或退出某个技能，例如孩子说「来玩飞花令」进入 game，玩够了自然回到 chat；</li>
+            <li><strong>独立提示词扩展</strong>：每个技能在基础人设之上追加自己的行为规则（角色设定、核心原则、了解孩子、行为指南与安全边界由 prompt 模板统一维护）；</li>
+            <li><strong>工具白名单</strong>：不同技能可用的工具集合不同，避免自由对话阶段误触发写画像、记进度等操作；</li>
+            <li><strong>状态钩子</strong>：技能切换时由 SkillRegistry 执行各自的进入 / 退出钩子，维护任务状态与场景上下文。</li>
+          </ul>
+          <div class="d-callout">
+            <span class="mono">TOOLBOX — 6 TOOLS</span>
+            <code class="inline">search_poem</code> · <code class="inline">get_poem_detail</code> · <code class="inline">get_user_profile</code> · <code class="inline">update_user_profile</code> · <code class="inline">record_learning_progress</code> · <code class="inline">record_activity_state</code>
+          </div>
+        </section>
+
+        <!-- 04 STACK -->
+        <section class="d-sec" id="stack">
+          <div class="d-sec-head"><span class="d-num">04</span><h2>TECH <span class="outline">STACK</span></h2></div>
+          <table class="spec-table">
+            <tbody>
+              <tr><th>LANGUAGE</th><td><strong>Python 3.12</strong>（Dockerfile 基于 <code class="inline">python:3.12-slim</code>）</td></tr>
+              <tr><th>BACKEND</th><td><strong>FastAPI[standard] ≥ 0.115</strong> · Pydantic v2 · pydantic-settings · python-dotenv</td></tr>
+              <tr><th>STORAGE</th><td><strong>SQLAlchemy 2（async）+ aiomysql / PyMySQL</strong> · <strong>MySQL 5.7</strong>（docker-compose 仅起 mysql 服务，utf8mb4）</td></tr>
+              <tr><th>LLM</th><td>OpenAI SDK 接入<strong>阿里云百炼兼容模式</strong>（DashScope compatible-mode），默认模型 <code class="inline">qwen-plus</code></td></tr>
+              <tr><th>OTHER</th><td>uuid6 · cryptography · SSE 流式响应</td></tr>
+              <tr><th>DEPLOY</th><td>Docker · Docker Compose（<code class="inline">mysql-data</code> 数据卷）</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <!-- 05 API -->
+        <section class="d-sec" id="api">
+          <div class="d-sec-head"><span class="d-num">05</span><h2>API &amp; <span class="outline">DATA</span></h2></div>
+          <p class="d-p">后端对外只暴露一个核心对话接口，流式与否由请求体的 <code class="inline">stream</code> 字段决定：</p>
+          <div class="code-label"><span>POST /API/V1/CHAT</span><span>JSON</span></div>
+          <pre class="code-block">{
+  <span class="g">"device_id"</span>: "device-uuid",
+  <span class="g">"user_id"</span>: "user-uuid",
+  <span class="g">"message"</span>: "李白为什么叫诗仙呀？",
+  <span class="g">"stream"</span>: true
+}</pre>
+          <p class="d-p">
+            中间件 <code class="inline">UserAuthMiddleware</code> 保护 <code class="inline">/api/v1/chat</code>，从请求体里校验 <code class="inline">user_id</code> 与 <code class="inline">device_id</code>；
+            首次出现的新设备会自动创建并标记在线，同时更新用户活跃时间。返回可以是普通 JSON，也可以是 SSE 流。
+          </p>
+          <p class="d-p">数据模型覆盖完整的陪伴闭环（<code class="inline">backend/app/models/</code>）：</p>
+          <ul class="d-list">
+            <li><strong>身份与设备</strong>：<code class="inline">user</code>、<code class="inline">user_profile</code>、<code class="inline">device</code>；</li>
+            <li><strong>诗词内容</strong>：<code class="inline">poem</code>、<code class="inline">author</code>、<code class="inline">paragraph</code>；</li>
+            <li><strong>对话与记忆</strong>：<code class="inline">conversation</code>、<code class="inline">summary</code>、<code class="inline">context</code>、<code class="inline">activity</code>；</li>
+            <li><strong>Agent 配置</strong>：<code class="inline">agent</code>、<code class="inline">config</code>——人设、提示词与工具权限都从数据库读取，而不是硬编码。</li>
+          </ul>
+          <p class="d-p">
+            初始化由 <code class="inline">scripts/init_business_tables.py</code> 与 <code class="inline">scripts/init_agent_data.py</code> 完成，入口脚本为 <code class="inline">backend/run.py</code>。
+            另外：仓库里的 <code class="inline">docker-compose.yml</code> 仍包含明文数据库口令，正式部署前应改为环境变量注入。
+          </p>
+        </section>
+
+        <!-- 06 STATUS -->
+        <section class="d-sec" id="roadmap">
+          <div class="d-sec-head"><span class="d-num">06</span><h2>STATUS &amp; <span class="outline">ROADMAP</span></h2></div>
+          <p class="d-p">这个项目正在<strong>重构中</strong>：默认分支 <code class="inline">master</code> 目前只保留 README 与项目说明，完整代码在 <code class="inline">feat/agent-skill-system</code> 分支，旧版本归档在 <code class="inline">history_1</code> 分支。</p>
+          <div class="cap-grid">
+            <div class="cap-card">
+              <span class="cap-idx">DONE / 已完成</span>
+              <h3>后端与 Agent 内核</h3>
+              <p>基础架构、AI-AGENT 对话、诗词查询与用户画像；技能路由、工具注册、上下文管理与异步总结已跑通。</p>
+            </div>
+            <div class="cap-card">
+              <span class="cap-idx">NEXT / 规划中</span>
+              <h3>语音 · 硬件 · 家长端</h3>
+              <p>语音交互与唤醒词「小诗仙」、全语音对话；树莓派 + 麦克风阵列 + 扬声器的卡通硬件终端与离线诗词缓存；家长 APP 管理学习内容与使用时长、查看学习报告。</p>
+            </div>
+          </div>
+        </section>
+
+      </article>
+    </div>
+
+    <a class="next-project" href="/projects/reqradar/">
+      <div class="next-inner">
+        <div>
+          <span class="next-kicker">BACK TO THE START — 01 / 04 · FLAGSHIP PROJECT</span>
+          <span class="next-name">REQRADAR</span>
+        </div>
+        <span class="next-arrow" aria-hidden="true">↺</span>
+      </div>
+    </a>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-big" aria-hidden="true">LET'S BUILD.</div>
+    <div class="footer-meta mono">
+      <span>© 2026 EASY12138S</span>
+      <span>DESIGNED &amp; BUILT LOCALLY · VANILLA HTML / CSS / JS</span>
+      <a href="#top">BACK TO TOP ↑</a>
+    </div>
+  </footer>
+
+  <script src="/js/main.js"></script>
+</body>
+</html>

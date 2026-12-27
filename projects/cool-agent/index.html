@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>cool-agent — 个人文件管理与文本处理的智能助手 · easy12138s</title>
+  <meta name="description" content="cool-agent：聚焦个人效率的智能 Agent 工具，自动整理归档文件、按内容重命名、批量处理文本；底层是带多模型适配、记忆、MCP 与 7 个批处理技能的分层 Agent 框架。">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="cool-agent — 专注个人文件管理与文本处理的智能助手。">
+  <meta property="og:description" content="分层 Agent 框架：多模型适配、短/长时记忆、ReAct / Plan-and-Execute 工作流、MCP 工具、PyQt 与 Tauri 桌面端。">
+  <meta property="og:url" content="https://easy12138s.github.io/projects/cool-agent/">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body id="top">
+  <div class="grain" aria-hidden="true"></div>
+  <div class="spotlight" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="brand" href="/">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-name">EASY12138S</span>
+    </a>
+    <nav class="nav" aria-label="主导航">
+      <a class="is-active" href="/projects/" aria-current="true"><span class="nav-idx">01</span> WORK</a>
+      <a href="/about/"><span class="nav-idx">02</span> ABOUT</a>
+    </nav>
+    <a class="topbar-gh" href="https://github.com/easy12138s" target="_blank" rel="noopener">GITHUB ↗</a>
+  </header>
+
+  <main>
+    <header class="detail-head">
+      <nav class="crumbs" aria-label="面包屑">
+        <a href="/">HOME</a><span class="sep">/</span><a href="/projects/">WORK</a><span class="sep">/</span><span class="cur">COOL-AGENT</span>
+      </nav>
+
+      <div class="detail-kicker">
+        <span class="proj-badge subtle">03 / PERSONAL AGENT</span>
+        <span>PYTHON</span><span>2026</span><span>★ 7</span><span>MIT</span><span>v0.1.0</span>
+      </div>
+
+      <h1 class="detail-title">COOL-AGENT<i class="dot">.</i></h1>
+      <p class="detail-tagline">专注个人文件管理与文本处理的智能助手。</p>
+
+      <div class="detail-actions">
+        <a class="btn" href="https://github.com/easy12138s/cool-agent" target="_blank" rel="noopener">VIEW ON GITHUB <span>↗</span></a>
+        <a class="btn btn-ghost" href="#what">WHAT IT DOES <span>↓</span></a>
+      </div>
+
+      <div class="detail-banner">
+        <div><span class="k">POSITION</span><span class="v">个人效率 Agent</span></div>
+        <div><span class="k">CORE</span><span class="v">文件 + 文本</span></div>
+        <div><span class="k">SURFACE</span><span class="v">API / CLI / 桌面</span></div>
+        <div><span class="k">SKILLS</span><span class="v accent">7 个批处理</span></div>
+      </div>
+    </header>
+
+    <div class="detail-layout">
+      <aside class="detail-side" aria-label="页面导航与项目信息">
+        <div class="side-block">
+          <span class="side-key">ON THIS PAGE</span>
+          <nav class="toc">
+            <a href="#what"><span>01</span> 它解决什么问题</a>
+            <a href="#capabilities"><span>02</span> 核心能力</a>
+            <a href="#architecture"><span>03</span> Agent 架构</a>
+            <a href="#stack"><span>04</span> 技术栈</a>
+            <a href="#surfaces"><span>05</span> 运行形态</a>
+          </nav>
+        </div>
+        <div class="side-block">
+          <span class="side-key">INFO</span>
+          <dl class="meta-list">
+            <div><dt>TYPE</dt><dd>个人 Agent 工具 / 分层 Agent 框架</dd></div>
+            <div><dt>PYTHON</dt><dd>≥ 3.10, &lt; 3.13 · Poetry</dd></div>
+            <div><dt>LICENSE</dt><dd>MIT</dd></div>
+            <div><dt>REPO</dt><dd><a href="https://github.com/easy12138s/cool-agent" target="_blank" rel="noopener">easy12138s/cool-agent ↗</a></dd></div>
+          </dl>
+        </div>
+        <div class="side-block">
+          <span class="side-key">KEYWORDS</span>
+          <ul class="chips mono"><li>ReAct</li><li>Plan &amp; Execute</li><li>MCP</li><li>Multi-Model</li><li>Memory</li></ul>
+        </div>
+      </aside>
+
+      <article class="detail-body">
+
+        <!-- 01 WHAT -->
+        <section class="d-sec" id="what">
+          <div class="d-sec-head"><span class="d-num">01</span><h2>WHAT IT <span class="outline">DOES</span></h2></div>
+          <p class="d-lead">让信息处理更高效——一个围绕个人文件整理与文本处理展开的智能代理工具。</p>
+          <p class="d-p">
+            电脑里堆着大量截图、文档、录音和下载文件，名字是 <code class="inline">IMG_2023.jpg</code> 或 <code class="inline">新建文档(3).docx</code>；
+            会议记录、邮件、合同散落在不同地方，每次要用都得重新翻、重新摘。
+            cool-agent 想接手的就是这类琐碎但高频的个人信息整理工作：
+            <strong>把文件看懂、整理好，把长文本读薄、变成可执行的待办</strong>。
+          </p>
+          <p class="d-p">它适合几类场景：需要管理大量个人或工作文件的职场人、经常要从长文本里快速提取信息的办公场景，以及想探索 AI Agent 在个人场景里怎么落地的开发者。</p>
+        </section>
+
+        <!-- 02 CAPABILITIES -->
+        <section class="d-sec" id="capabilities">
+          <div class="d-sec-head"><span class="d-num">02</span><h2>CORE <span class="outline">CAPABILITIES</span></h2></div>
+          <div class="cap-grid">
+            <div class="cap-card">
+              <span class="cap-idx">CAP / 01</span>
+              <h3>文件整理与分析</h3>
+              <p>自动识别文档、图片、音频等文件类型并分类归档；基于内容理解智能生成文件名（比如把 <code class="inline">IMG_2023</code> 优化成「2023-10-01旅行照片」）；检测并清理重复文件与过期缓存释放空间；批量提取与汇总文件信息，例如从多份合同里提取关键条款。</p>
+            </div>
+            <div class="cap-card">
+              <span class="cap-idx">CAP / 02</span>
+              <h3>文本处理辅助</h3>
+              <p>从会议记录、邮件等长文本中提取核心信息与待办；多格式转换，例如文档转表格、长文转思维导图框架；智能摘要；基于上下文的文本校对与优化建议。</p>
+            </div>
+            <div class="cap-card">
+              <span class="cap-idx">CAP / 03</span>
+              <h3>任务与习惯</h3>
+              <p>拓展方向包括任务追踪与优先级管理、跨平台信息同步（日历、待办工具等），以及个性化使用习惯的学习与适配。</p>
+            </div>
+            <div class="cap-card">
+              <span class="cap-idx">CAP / 04</span>
+              <h3>可扩展的 Agent 内核</h3>
+              <p>文件与文本能力并不是写死的：技能、工具与模型都通过注册表接入，同一套内核也可以换成别的批处理技能、MCP 工具或模型提供方。</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 03 ARCHITECTURE -->
+        <section class="d-sec" id="architecture">
+          <div class="d-sec-head"><span class="d-num">03</span><h2>AGENT <span class="outline">ARCHITECTURE</span></h2></div>
+          <p class="d-p">
+            cool-agent 的代码是一次完整的分层 Agent 框架实践：<code class="inline">src/agents/</code> 负责「大脑」，
+            <code class="inline">src/api/</code>、<code class="inline">src/cli/</code>、<code class="inline">src/desktop/</code>、<code class="inline">src/desktop-tauri/</code> 负责「入口」。
+          </p>
+
+          <div class="arch-map" role="img" aria-label="cool-agent 分层架构示意">
+            <div class="arch-row">
+              <span class="arch-row-label">ENTRY</span>
+              <div class="arch-nodes">
+                <div class="arch-node hot"><b>FastAPI</b><span>src/api/v1 · 会话与工具审批</span></div>
+                <div class="arch-node"><b>CLI</b><span>src/cli</span></div>
+                <div class="arch-node"><b>PyQt 桌面端</b><span>src/desktop</span></div>
+                <div class="arch-node"><b>Tauri 桌面端</b><span>src/desktop-tauri · React + TS + Vite</span></div>
+              </div>
+            </div>
+            <div class="arch-arrow">↓ 统一入口 src/main.py · start_api / start_desktop / start_desktop_tauri</div>
+            <div class="arch-row">
+              <span class="arch-row-label">AGENT CORE</span>
+              <div class="arch-nodes">
+                <div class="arch-node"><b>service</b><span>BaseAgent · FileAgents · ReActAgent</span></div>
+                <div class="arch-node"><b>workflows</b><span>BaseWorkflow · Plan-and-Execute</span></div>
+                <div class="arch-node hot"><b>prompt</b><span>ReAct · Plan-and-Execute · 文件清理/整理/重命名模板</span></div>
+              </div>
+            </div>
+            <div class="arch-arrow">↓ 能力供给</div>
+            <div class="arch-row">
+              <span class="arch-row-label">CAPABILITIES</span>
+              <div class="arch-nodes">
+                <div class="arch-node hot"><b>llm</b><span>DeepSeek / OpenAI / OpenAI-Compatible / 讯飞星火 · factory · manager · registry</span></div>
+                <div class="arch-node"><b>memory</b><span>短期 / 长期记忆 · 上下文管理 · 上下文脱敏</span></div>
+                <div class="arch-node"><b>skills</b><span>7 个 SKILL.md 批处理技能</span></div>
+                <div class="arch-node"><b>tools</b><span>Registry · MCP Client / Tool · 批处理脚本</span></div>
+              </div>
+            </div>
+            <div class="arch-arrow">↓ 持久化与外部能力</div>
+            <div class="arch-row">
+              <span class="arch-row-label">EXTERNAL</span>
+              <div class="arch-nodes">
+                <div class="arch-node"><b>PostgreSQL 13</b><span>docker-compose · SQLAlchemy 2</span></div>
+                <div class="arch-node"><b>MCP Servers</b><span>外部工具接入</span></div>
+                <div class="arch-node"><b>LLM Providers</b><span>OpenAI SDK · Anthropic SDK</span></div>
+              </div>
+            </div>
+          </div>
+          <p class="arch-caption">SRC/AGENTS — 分层清晰：入口只负责接入，Agent 内核负责编排，能力层负责模型、记忆、技能与工具</p>
+
+          <div class="sub-head" style="margin-top:26px;">
+            <span class="sub-idx">INNER</span>
+            <h3 class="sub-title">几个关键设计</h3>
+          </div>
+          <ul class="d-list" style="margin-top:18px;">
+            <li><strong>多模型适配</strong>：<code class="inline">llm/model_adapter/</code> 下分别实现 DeepSeek、OpenAI、OpenAI-Compatible 与讯飞星火适配器，配合 factory / manager / registry 统一创建与切换模型；tenacity 做调用重试，测试里专门覆盖了 LLM 容错（<code class="inline">test_llm_resilience</code>）。</li>
+            <li><strong>两套推理范式</strong>：prompt 层同时提供 ReAct 与 Plan-and-Execute 两套模板（含带技能版本），workflow 层落地了 <code class="inline">plan_and_execute_workflow</code>，API 层的会话目前以 <code class="inline">react</code> 工作流对外。</li>
+            <li><strong>技能 + 脚本双层工具</strong>：每个批处理技能是一个带 <code class="inline">SKILL.md</code> 的目录（批量复制、创建、删除、移动、重命名、搜索、文本替换共 7 个），底层对应 <code class="inline">tools/scripts/</code> 下的批处理脚本，可直接被工具注册表调用。</li>
+            <li><strong>工具审批</strong>：API 创建会话时 <code class="inline">require_tool_approval</code> 默认开启；模型决定调用工具后，服务会返回 <code class="inline">tool_approval_required</code>，由调用方批准后才执行——不让 Agent 未经确认就批量动文件。</li>
+            <li><strong>记忆体系</strong>：短期记忆、长期记忆、上下文管理与上下文脱敏分开实现，避免把敏感上下文直接送进模型。</li>
+            <li><strong>MCP 接入</strong>：tools 层自带 MCP client、配置与工具封装，外部 MCP Server 的能力可以按同样方式注册进 ToolRegistry。</li>
+          </ul>
+        </section>
+
+        <!-- 04 STACK -->
+        <section class="d-sec" id="stack">
+          <div class="d-sec-head"><span class="d-num">04</span><h2>TECH <span class="outline">STACK</span></h2></div>
+          <table class="spec-table">
+            <tbody>
+              <tr><th>LANGUAGE</th><td><strong>Python ≥ 3.10, &lt; 3.13</strong> · Poetry 管理（包名 <code class="inline">intelligent-agent-project</code>）</td></tr>
+              <tr><th>API / CLI</th><td>FastAPI · Uvicorn · Starlette · Pydantic v2 · pydantic-settings</td></tr>
+              <tr><th>LLM</th><td><strong>OpenAI SDK · Anthropic SDK</strong> · DeepSeek / OpenAI / OpenAI-Compatible / 讯飞星火适配器 · tiktoken · tenacity 重试</td></tr>
+              <tr><th>STORAGE</th><td><strong>SQLAlchemy 2 + PostgreSQL 13</strong>（docker-compose 只起 postgres:13）</td></tr>
+              <tr><th>DESKTOP</th><td><strong>PyQt</strong> 桌面端 + <strong>Tauri</strong> 桌面端（React + TypeScript + Vite）</td></tr>
+              <tr><th>UTILS</th><td>httpx · aiohttp · orjson · PyYAML · python-dotenv</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <!-- 05 SURFACES -->
+        <section class="d-sec" id="surfaces">
+          <div class="d-sec-head"><span class="d-num">05</span><h2>RUN <span class="outline">SURFACES</span></h2></div>
+          <p class="d-p">同一套 Agent 内核，仓库里给了四种运行形态，入口都收在 <code class="inline">src/main.py</code>：</p>
+          <div class="cap-grid">
+            <div class="cap-card">
+              <span class="cap-idx">01 / API</span>
+              <h3>FastAPI 服务</h3>
+              <p><code class="inline">start_api()</code> 用 Uvicorn 启动 <code class="inline">src.api.run:app</code>；<code class="inline">/chat</code> 路由按「创建会话 → 发消息 → 工具审批」组织，会话状态由内存 ChatStore 维护。</p>
+            </div>
+            <div class="cap-card">
+              <span class="cap-idx">02 / CLI</span>
+              <h3>命令行入口</h3>
+              <p><code class="inline">src/cli/main.py</code> 提供轻量的终端交互入口，适合快速验证 Agent 行为与工具调用。</p>
+            </div>
+            <div class="cap-card">
+              <span class="cap-idx">03 / DESKTOP</span>
+              <h3>PyQt 桌面端</h3>
+              <p><code class="inline">start_desktop()</code> 启动 <code class="inline">src/desktop/main.py</code> 里的 PyQt 应用，把 Agent 能力包成传统桌面客户端。</p>
+            </div>
+            <div class="cap-card">
+              <span class="cap-idx">04 / TAURI</span>
+              <h3>Tauri 桌面端</h3>
+              <p><code class="inline">start_desktop_tauri()</code> 进入 <code class="inline">src/desktop-tauri</code> 执行 <code class="inline">npm run tauri dev</code>，前端为 React + TypeScript + Vite。</p>
+            </div>
+          </div>
+          <p class="d-p" style="margin-top:22px;">
+            数据库部分只需 <code class="inline">docker compose up -d</code> 启动仓库自带的 PostgreSQL 13，并在 <code class="inline">.env</code> 中配置
+            <code class="inline">POSTGRES_USER</code> / <code class="inline">POSTGRES_PASSWORD</code> / <code class="inline">POSTGRES_DB</code> / <code class="inline">POSTGRES_PORT</code>；
+            其余运行参数在 <code class="inline">src/config/settings.py</code> 中集中管理。
+          </p>
+        </section>
+
+      </article>
+    </div>
+
+    <a class="next-project" href="/projects/cool-poetry/">
+      <div class="next-inner">
+        <div>
+          <span class="next-kicker">NEXT PROJECT — 04 / 04 · AI COMPANION</span>
+          <span class="next-name">COOL-POETRY</span>
+        </div>
+        <span class="next-arrow" aria-hidden="true">→</span>
+      </div>
+    </a>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-big" aria-hidden="true">LET'S BUILD.</div>
+    <div class="footer-meta mono">
+      <span>© 2026 EASY12138S</span>
+      <span>DESIGNED &amp; BUILT LOCALLY · VANILLA HTML / CSS / JS</span>
+      <a href="#top">BACK TO TOP ↑</a>
+    </div>
+  </footer>
+
+  <script src="/js/main.js"></script>
+</body>
+</html>
