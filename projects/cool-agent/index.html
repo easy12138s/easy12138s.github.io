@@ -3,27 +3,50 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>cool-agent — 个人文件管理与文本处理的智能助手 · easy12138s</title>
-  <meta name="description" content="cool-agent：聚焦个人效率的智能 Agent 工具，自动整理归档文件、按内容重命名、批量处理文本；底层是带多模型适配、记忆、MCP 与 7 个批处理技能的分层 Agent 框架。">
+  <title>cool-agent — 个人文件管理与文本处理的分层 Agent 框架 · Easy</title>
+  <meta name="description" content="cool-agent：聚焦个人效率的智能 Agent 工具与分层 Agent 框架，支持多模型适配、ReAct / Plan-and-Execute 工作流、短期与长期记忆、MCP 工具、工具审批，以及 FastAPI / CLI / PyQt / Tauri 四种运行形态。">
+  <meta name="author" content="Easy (easy12138s)">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="canonical" href="https://easy12138s.github.io/projects/cool-agent/">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="cool-agent — 专注个人文件管理与文本处理的智能助手。">
-  <meta property="og:description" content="分层 Agent 框架：多模型适配、短/长时记忆、ReAct / Plan-and-Execute 工作流、MCP 工具、PyQt 与 Tauri 桌面端。">
+  <meta property="og:site_name" content="easy12138s">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="cool-agent — 个人文件管理与文本处理的智能助手">
+  <meta property="og:description" content="分层 Agent 框架：多模型适配、ReAct / Plan-and-Execute、记忆体系、MCP 工具、工具审批与多端运行形态。">
   <meta property="og:url" content="https://easy12138s.github.io/projects/cool-agent/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="cool-agent — 个人文件管理与文本处理的智能助手">
+  <meta name="twitter:description" content="分层 Agent 框架：多模型适配、记忆体系、MCP 工具、工具审批与多端运行形态。">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/css/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareSourceCode",
+    "name": "cool-agent",
+    "description": "专注个人文件管理与文本处理的智能助手，底层是一套分层 Agent 框架。",
+    "url": "https://easy12138s.github.io/projects/cool-agent/",
+    "codeRepository": "https://github.com/easy12138s/cool-agent",
+    "programmingLanguage": "Python",
+    "license": "https://opensource.org/licenses/MIT",
+    "author": {"@type": "Person", "name": "Easy", "url": "https://easy12138s.github.io/"}
+  }
+  </script>
 </head>
 <body id="top">
   <div class="grain" aria-hidden="true"></div>
   <div class="spotlight" aria-hidden="true"></div>
 
   <header class="topbar">
-    <a class="brand" href="/">
+    <a class="brand" href="/" aria-label="easy12138s — home">
       <span class="brand-mark" aria-hidden="true"></span>
       <span class="brand-name">EASY12138S</span>
     </a>
     <nav class="nav" aria-label="主导航">
-      <a class="is-active" href="/projects/" aria-current="true"><span class="nav-idx">01</span> WORK</a>
-      <a href="/about/"><span class="nav-idx">02</span> ABOUT</a>
+      <a href="/">HOME</a>
+      <a class="is-active" href="/projects/" aria-current="true">PROJECTS</a>
+      <a href="/#engineering">ENGINEERING</a>
+      <a href="/about/">ABOUT</a>
     </nav>
     <a class="topbar-gh" href="https://github.com/easy12138s" target="_blank" rel="noopener">GITHUB ↗</a>
   </header>
@@ -31,7 +54,7 @@
   <main>
     <header class="detail-head">
       <nav class="crumbs" aria-label="面包屑">
-        <a href="/">HOME</a><span class="sep">/</span><a href="/projects/">WORK</a><span class="sep">/</span><span class="cur">COOL-AGENT</span>
+        <a href="/">HOME</a><span class="sep">/</span><a href="/projects/">PROJECTS</a><span class="sep">/</span><span class="cur">COOL-AGENT</span>
       </nav>
 
       <div class="detail-kicker">
@@ -40,11 +63,14 @@
       </div>
 
       <h1 class="detail-title">COOL-AGENT<i class="dot">.</i></h1>
-      <p class="detail-tagline">专注个人文件管理与文本处理的智能助手。</p>
+      <p class="detail-tagline">
+        An Agent Framework for Personal File &amp; Text Workflows.
+        <small>专注个人文件管理与文本处理的智能助手。</small>
+      </p>
 
       <div class="detail-actions">
         <a class="btn" href="https://github.com/easy12138s/cool-agent" target="_blank" rel="noopener">VIEW ON GITHUB <span>↗</span></a>
-        <a class="btn btn-ghost" href="#what">WHAT IT DOES <span>↓</span></a>
+        <a class="btn btn-ghost" href="#architecture">AGENT ARCHITECTURE <span>↓</span></a>
       </div>
 
       <div class="detail-banner">
@@ -60,11 +86,13 @@
         <div class="side-block">
           <span class="side-key">ON THIS PAGE</span>
           <nav class="toc">
-            <a href="#what"><span>01</span> 它解决什么问题</a>
-            <a href="#capabilities"><span>02</span> 核心能力</a>
-            <a href="#architecture"><span>03</span> Agent 架构</a>
-            <a href="#stack"><span>04</span> 技术栈</a>
-            <a href="#surfaces"><span>05</span> 运行形态</a>
+            <a href="#overview"><span>01</span> Overview</a>
+            <a href="#problem"><span>02</span> Problem</a>
+            <a href="#architecture"><span>03</span> Architecture</a>
+            <a href="#highlights"><span>04</span> Engineering Highlights</a>
+            <a href="#surfaces"><span>05</span> Run Surfaces</a>
+            <a href="#stack"><span>06</span> Technology Stack</a>
+            <a href="#open-source"><span>07</span> Open Source</a>
           </nav>
         </div>
         <div class="side-block">
@@ -78,50 +106,42 @@
         </div>
         <div class="side-block">
           <span class="side-key">KEYWORDS</span>
-          <ul class="chips mono"><li>ReAct</li><li>Plan &amp; Execute</li><li>MCP</li><li>Multi-Model</li><li>Memory</li></ul>
+          <ul class="chips mono">
+            <li>Agent Framework</li><li>ReAct</li><li>Plan &amp; Execute</li><li>MCP</li><li>Multi-Model</li><li>Tool Approval</li><li>Memory</li>
+          </ul>
         </div>
       </aside>
 
       <article class="detail-body">
 
-        <!-- 01 WHAT -->
-        <section class="d-sec" id="what">
-          <div class="d-sec-head"><span class="d-num">01</span><h2>WHAT IT <span class="outline">DOES</span></h2></div>
-          <p class="d-lead">让信息处理更高效——一个围绕个人文件整理与文本处理展开的智能代理工具。</p>
+        <!-- 01 OVERVIEW -->
+        <section class="d-sec" id="overview">
+          <div class="d-sec-head"><span class="d-num">01</span><h2>OVER<span class="outline">VIEW</span></h2></div>
+          <p class="d-lead">cool-agent 是一款聚焦个人效率的智能 Agent 工具，核心围绕个人文件整理与文本信息处理，底层是一套分层 Agent 框架。</p>
           <p class="d-p">
-            电脑里堆着大量截图、文档、录音和下载文件，名字是 <code class="inline">IMG_2023.jpg</code> 或 <code class="inline">新建文档(3).docx</code>；
-            会议记录、邮件、合同散落在不同地方，每次要用都得重新翻、重新摘。
-            cool-agent 想接手的就是这类琐碎但高频的个人信息整理工作：
+            电脑里堆着大量截图、文档、录音和下载文件，名字是 <code class="inline">IMG_2023.jpg</code> 或
+            <code class="inline">新建文档(3).docx</code>；会议记录、邮件、合同散落在不同地方，每次要用都得重新翻、重新摘。
+            cool-agent 处理的就是这类琐碎但高频的个人信息整理工作：
             <strong>把文件看懂、整理好，把长文本读薄、变成可执行的待办</strong>。
           </p>
-          <p class="d-p">它适合几类场景：需要管理大量个人或工作文件的职场人、经常要从长文本里快速提取信息的办公场景，以及想探索 AI Agent 在个人场景里怎么落地的开发者。</p>
+          <p class="d-p">
+            它面向需要管理大量个人或工作文件的职场人、经常从长文本里快速提取信息的办公场景，以及想探索 AI Agent 在个人场景里如何落地的开发者。
+            仓库当前版本为 <code class="inline">v0.1.0</code>（包名 <code class="inline">intelligent-agent-project</code>）。
+          </p>
         </section>
 
-        <!-- 02 CAPABILITIES -->
-        <section class="d-sec" id="capabilities">
-          <div class="d-sec-head"><span class="d-num">02</span><h2>CORE <span class="outline">CAPABILITIES</span></h2></div>
-          <div class="cap-grid">
-            <div class="cap-card">
-              <span class="cap-idx">CAP / 01</span>
-              <h3>文件整理与分析</h3>
-              <p>自动识别文档、图片、音频等文件类型并分类归档；基于内容理解智能生成文件名（比如把 <code class="inline">IMG_2023</code> 优化成「2023-10-01旅行照片」）；检测并清理重复文件与过期缓存释放空间；批量提取与汇总文件信息，例如从多份合同里提取关键条款。</p>
-            </div>
-            <div class="cap-card">
-              <span class="cap-idx">CAP / 02</span>
-              <h3>文本处理辅助</h3>
-              <p>从会议记录、邮件等长文本中提取核心信息与待办；多格式转换，例如文档转表格、长文转思维导图框架；智能摘要；基于上下文的文本校对与优化建议。</p>
-            </div>
-            <div class="cap-card">
-              <span class="cap-idx">CAP / 03</span>
-              <h3>任务与习惯</h3>
-              <p>拓展方向包括任务追踪与优先级管理、跨平台信息同步（日历、待办工具等），以及个性化使用习惯的学习与适配。</p>
-            </div>
-            <div class="cap-card">
-              <span class="cap-idx">CAP / 04</span>
-              <h3>可扩展的 Agent 内核</h3>
-              <p>文件与文本能力并不是写死的：技能、工具与模型都通过注册表接入，同一套内核也可以换成别的批处理技能、MCP 工具或模型提供方。</p>
-            </div>
-          </div>
+        <!-- 02 PROBLEM -->
+        <section class="d-sec" id="problem">
+          <div class="d-sec-head"><span class="d-num">02</span><h2>PROB<span class="outline">LEM</span></h2></div>
+          <p class="d-lead">个人文件与文本处理的需求真实存在，但直接让大模型「动手」又有两个核心问题：可扩展性与安全性。</p>
+          <ul class="d-list">
+            <li><strong>能力不能写死</strong> —— 文件类型、整理规则、模型提供方都会变化；如果能力与某个模型或某个脚本硬绑定，Agent 很难复用。</li>
+            <li><strong>不能未经确认就批量动文件</strong> —— 重命名、移动、删除、批量替换都是高影响操作，模型幻觉或理解偏差会直接造成数据损失。</li>
+            <li><strong>上下文不能无限膨胀</strong> —— 长对话与敏感文件内容如果直接塞进模型，既增加成本，也可能把敏感信息带进上下文。</li>
+          </ul>
+          <p class="d-p">
+            cool-agent 因此把项目拆成两层：上层是「文件整理与分析」「文本处理辅助」等实际场景，下层是一套可替换模型、可注册技能与工具、带记忆与审批的分层 Agent 内核。
+          </p>
         </section>
 
         <!-- 03 ARCHITECTURE -->
@@ -129,14 +149,15 @@
           <div class="d-sec-head"><span class="d-num">03</span><h2>AGENT <span class="outline">ARCHITECTURE</span></h2></div>
           <p class="d-p">
             cool-agent 的代码是一次完整的分层 Agent 框架实践：<code class="inline">src/agents/</code> 负责「大脑」，
-            <code class="inline">src/api/</code>、<code class="inline">src/cli/</code>、<code class="inline">src/desktop/</code>、<code class="inline">src/desktop-tauri/</code> 负责「入口」。
+            <code class="inline">src/api/</code>、<code class="inline">src/cli/</code>、<code class="inline">src/desktop/</code>、
+            <code class="inline">src/desktop-tauri/</code> 负责「入口」。
           </p>
 
           <div class="arch-map" role="img" aria-label="cool-agent 分层架构示意">
             <div class="arch-row">
               <span class="arch-row-label">ENTRY</span>
               <div class="arch-nodes">
-                <div class="arch-node hot"><b>FastAPI</b><span>src/api/v1 · 会话与工具审批</span></div>
+                <div class="arch-node hot"><b>FastAPI</b><span>src/api · 会话与工具审批</span></div>
                 <div class="arch-node"><b>CLI</b><span>src/cli</span></div>
                 <div class="arch-node"><b>PyQt 桌面端</b><span>src/desktop</span></div>
                 <div class="arch-node"><b>Tauri 桌面端</b><span>src/desktop-tauri · React + TS + Vite</span></div>
@@ -171,38 +192,87 @@
               </div>
             </div>
           </div>
-          <p class="arch-caption">SRC/AGENTS — 分层清晰：入口只负责接入，Agent 内核负责编排，能力层负责模型、记忆、技能与工具</p>
+          <p class="arch-caption">SRC/AGENTS — 入口只负责接入，Agent 内核负责编排，能力层负责模型、记忆、技能与工具</p>
 
-          <div class="sub-head" style="margin-top:26px;">
-            <span class="sub-idx">INNER</span>
-            <h3 class="sub-title">几个关键设计</h3>
+          <div class="cap-grid">
+            <div class="cap-card">
+              <span class="cap-idx">CAP / 01</span>
+              <h3>文件整理与分析</h3>
+              <p>自动识别文档、图片、音频等类型并分类归档；基于内容理解生成文件名；检测并清理重复文件与过期缓存；批量提取与汇总文件信息。</p>
+            </div>
+            <div class="cap-card">
+              <span class="cap-idx">CAP / 02</span>
+              <h3>文本处理辅助</h3>
+              <p>从会议记录、邮件等长文本中提取核心信息与待办；多格式转换；生成摘要；基于上下文的文本校对与优化建议。</p>
+            </div>
+            <div class="cap-card">
+              <span class="cap-idx">CAP / 03</span>
+              <h3>拓展方向 · Planned</h3>
+              <p>任务追踪与优先级管理、跨平台信息同步（日历、待办工具等）、个性化使用习惯学习与适配——这些是 README 中规划的拓展能力。</p>
+            </div>
+            <div class="cap-card">
+              <span class="cap-idx">CAP / 04</span>
+              <h3>可扩展 Agent 内核</h3>
+              <p>技能、工具与模型都通过注册表接入；同一套内核可以替换批处理技能、MCP 工具或模型提供方。</p>
+            </div>
           </div>
-          <ul class="d-list" style="margin-top:18px;">
-            <li><strong>多模型适配</strong>：<code class="inline">llm/model_adapter/</code> 下分别实现 DeepSeek、OpenAI、OpenAI-Compatible 与讯飞星火适配器，配合 factory / manager / registry 统一创建与切换模型；tenacity 做调用重试，测试里专门覆盖了 LLM 容错（<code class="inline">test_llm_resilience</code>）。</li>
-            <li><strong>两套推理范式</strong>：prompt 层同时提供 ReAct 与 Plan-and-Execute 两套模板（含带技能版本），workflow 层落地了 <code class="inline">plan_and_execute_workflow</code>，API 层的会话目前以 <code class="inline">react</code> 工作流对外。</li>
-            <li><strong>技能 + 脚本双层工具</strong>：每个批处理技能是一个带 <code class="inline">SKILL.md</code> 的目录（批量复制、创建、删除、移动、重命名、搜索、文本替换共 7 个），底层对应 <code class="inline">tools/scripts/</code> 下的批处理脚本，可直接被工具注册表调用。</li>
-            <li><strong>工具审批</strong>：API 创建会话时 <code class="inline">require_tool_approval</code> 默认开启；模型决定调用工具后，服务会返回 <code class="inline">tool_approval_required</code>，由调用方批准后才执行——不让 Agent 未经确认就批量动文件。</li>
-            <li><strong>记忆体系</strong>：短期记忆、长期记忆、上下文管理与上下文脱敏分开实现，避免把敏感上下文直接送进模型。</li>
-            <li><strong>MCP 接入</strong>：tools 层自带 MCP client、配置与工具封装，外部 MCP Server 的能力可以按同样方式注册进 ToolRegistry。</li>
-          </ul>
         </section>
 
-        <!-- 04 STACK -->
-        <section class="d-sec" id="stack">
-          <div class="d-sec-head"><span class="d-num">04</span><h2>TECH <span class="outline">STACK</span></h2></div>
-          <table class="spec-table">
-            <tbody>
-              <tr><th>LANGUAGE</th><td><strong>Python ≥ 3.10, &lt; 3.13</strong> · Poetry 管理（包名 <code class="inline">intelligent-agent-project</code>）</td></tr>
-              <tr><th>API / CLI</th><td>FastAPI · Uvicorn · Starlette · Pydantic v2 · pydantic-settings</td></tr>
-              <tr><th>LLM</th><td><strong>OpenAI SDK · Anthropic SDK</strong> · DeepSeek / OpenAI / OpenAI-Compatible / 讯飞星火适配器 · tiktoken · tenacity 重试</td></tr>
-              <tr><th>STORAGE</th><td><strong>SQLAlchemy 2 + PostgreSQL 13</strong>（docker-compose 只起 postgres:13）</td></tr>
-              <tr><th>DESKTOP</th><td><strong>PyQt</strong> 桌面端 + <strong>Tauri</strong> 桌面端（React + TypeScript + Vite）</td></tr>
-              <tr><th>UTILS</th><td>httpx · aiohttp · orjson · PyYAML · python-dotenv</td></tr>
-            </tbody>
-          </table>
+        <!-- 04 ENGINEERING HIGHLIGHTS -->
+        <section class="d-sec" id="highlights">
+          <div class="d-sec-head"><span class="d-num">04</span><h2>ENGINEERING <span class="outline">HIGHLIGHTS</span></h2></div>
+          <p class="d-p">作为一套个人 Agent 框架，cool-agent 最值得关注的是「可替换」与「可控」这两个工程目标。</p>
+
+          <div class="hl-block">
+            <div class="hl-head">
+              <span class="hl-num">H / 01</span>
+              <h3 class="hl-title">多模型适配与调用容错</h3>
+            </div>
+            <div class="hl-row"><span class="hl-k">Problem</span><p>个人场景需要按成本、能力与可用性切换模型；不同提供方的 SDK、参数和错误模式不同，直接散落在业务代码里难以维护。</p></div>
+            <div class="hl-row"><span class="hl-k">Decision</span><p>建立统一的模型适配层，配合 factory / manager / registry 管理创建与切换，并在调用层做重试。</p></div>
+            <div class="hl-row"><span class="hl-k">Implementation</span><p><code class="inline">llm/model_adapter/</code> 分别实现 DeepSeek、OpenAI、OpenAI-Compatible 与讯飞星火适配器；tenacity 做调用重试；tiktoken 统计 token；测试中覆盖 <code class="inline">test_llm_resilience</code>。</p></div>
+            <div class="hl-row"><span class="hl-k">Trade-offs</span><p>需要维护多套适配器与 SDK 差异，重试会带来额外延迟与潜在重复调用成本；换来模型可插拔与统一配置。</p></div>
+            <div class="hl-row result"><span class="hl-k">Result</span><p>API、CLI 与桌面端共享同一套模型注册能力，可以在配置中切换 DeepSeek / OpenAI / OpenAI-Compatible / 讯飞星火。</p></div>
+          </div>
+
+          <div class="hl-block">
+            <div class="hl-head">
+              <span class="hl-num">H / 02</span>
+              <h3 class="hl-title">分层 Agent 内核：ReAct 与 Plan-and-Execute 两套推理范式</h3>
+            </div>
+            <div class="hl-row"><span class="hl-k">Problem</span><p>文件整理与文本处理的任务差异很大：有些需要边看边做的交互式工具调用，有些更适合先规划再执行；入口形态也多达四种。</p></div>
+            <div class="hl-row"><span class="hl-k">Decision</span><p>把 Agent 内核与入口解耦；prompt 层与 workflow 层同时支持 ReAct 和 Plan-and-Execute，由入口选择工作流。</p></div>
+            <div class="hl-row"><span class="hl-k">Implementation</span><p><code class="inline">src/agents/services</code> 提供 BaseAgent、FileAgents、ReActAgent；<code class="inline">workflows</code> 实现 BaseWorkflow 与 <code class="inline">plan_and_execute_workflow</code>；prompt 模板包含两套范式及带技能版本。当前 API 会话以 <code class="inline">react</code> 工作流对外。</p></div>
+            <div class="hl-row"><span class="hl-k">Trade-offs</span><p>两套范式与共享提示词模板增加了维护面；Plan-and-Execute 目前是框架能力，尚未作为 API 默认工作流开放。</p></div>
+            <div class="hl-row result"><span class="hl-k">Result</span><p>同一套内核支撑 FastAPI、CLI、PyQt 与 Tauri 四种运行形态，入口统一收敛在 <code class="inline">src/main.py</code>。</p></div>
+          </div>
+
+          <div class="hl-block">
+            <div class="hl-head">
+              <span class="hl-num">H / 03</span>
+              <h3 class="hl-title">技能 + 脚本双层工具与工具审批</h3>
+            </div>
+            <div class="hl-row"><span class="hl-k">Problem</span><p>让模型直接批量重命名、移动、删除文件非常危险；同时工具能力本身需要容易扩展，不应写死在 Agent 循环里。</p></div>
+            <div class="hl-row"><span class="hl-k">Decision</span><p>用「带 SKILL.md 的技能目录 + 可执行批处理脚本」两层组织工具，并通过工具注册表统一暴露；对高风险工具调用增加人工审批。</p></div>
+            <div class="hl-row"><span class="hl-k">Implementation</span><p>7 个批处理技能（批量复制、创建、删除、移动、重命名、搜索、文本替换）各自是一个带 <code class="inline">SKILL.md</code> 的目录，底层对应 <code class="inline">tools/scripts/</code> 脚本。API 创建会话时 <code class="inline">require_tool_approval</code> 默认开启：模型决定调用工具后，服务返回 <code class="inline">tool_approval_required</code>，由调用方批准后才执行。tools 层自带 MCP Client / Tool 封装，外部 MCP Server 可注册进 ToolRegistry。</p></div>
+            <div class="hl-row"><span class="hl-k">Trade-offs</span><p>审批会打断全自动流程、增加交互成本；换来的是 Agent 不会未经确认就批量操作本地文件。</p></div>
+            <div class="hl-row result"><span class="hl-k">Result</span><p>7 个批处理技能可直接被注册表调用；API 会话支持显式工具审批；MCP 外部工具与内置脚本走同一套注册机制。</p></div>
+          </div>
+
+          <div class="hl-block">
+            <div class="hl-head">
+              <span class="hl-num">H / 04</span>
+              <h3 class="hl-title">记忆体系与上下文脱敏</h3>
+            </div>
+            <div class="hl-row"><span class="hl-k">Problem</span><p>个人助理需要跨轮次记住用户偏好与上下文，但本地文件内容往往包含敏感信息，不能原样送入模型或无限累积。</p></div>
+            <div class="hl-row"><span class="hl-k">Decision</span><p>将短期记忆、长期记忆、上下文管理与上下文脱敏拆成独立模块，分别处理。</p></div>
+            <div class="hl-row"><span class="hl-k">Implementation</span><p><code class="inline">src/agents/memory</code> 负责短期 / 长期记忆与上下文窗口管理，并在进入模型前执行上下文脱敏；长期数据由 SQLAlchemy 2 + PostgreSQL 13 持久化（<code class="inline">docker-compose.yml</code> 仅启动 postgres:13），运行参数集中在 <code class="inline">src/config/settings.py</code>。</p></div>
+            <div class="hl-row"><span class="hl-k">Trade-offs</span><p>记忆增加状态管理与数据库依赖，脱敏可能损失部分上下文信息；相比把敏感上下文直接送进模型，这是必要的取舍。</p></div>
+            <div class="hl-row result"><span class="hl-k">Result</span><p>短期 / 长期记忆与脱敏链路已独立实现；数据库只需一条 <code class="inline">docker compose up -d</code> 启动仓库自带 PostgreSQL 13。</p></div>
+          </div>
         </section>
 
-        <!-- 05 SURFACES -->
+        <!-- 05 RUN SURFACES -->
         <section class="d-sec" id="surfaces">
           <div class="d-sec-head"><span class="d-num">05</span><h2>RUN <span class="outline">SURFACES</span></h2></div>
           <p class="d-p">同一套 Agent 内核，仓库里给了四种运行形态，入口都收在 <code class="inline">src/main.py</code>：</p>
@@ -228,11 +298,36 @@
               <p><code class="inline">start_desktop_tauri()</code> 进入 <code class="inline">src/desktop-tauri</code> 执行 <code class="inline">npm run tauri dev</code>，前端为 React + TypeScript + Vite。</p>
             </div>
           </div>
-          <p class="d-p" style="margin-top:22px;">
-            数据库部分只需 <code class="inline">docker compose up -d</code> 启动仓库自带的 PostgreSQL 13，并在 <code class="inline">.env</code> 中配置
-            <code class="inline">POSTGRES_USER</code> / <code class="inline">POSTGRES_PASSWORD</code> / <code class="inline">POSTGRES_DB</code> / <code class="inline">POSTGRES_PORT</code>；
-            其余运行参数在 <code class="inline">src/config/settings.py</code> 中集中管理。
+        </section>
+
+        <!-- 06 TECHNOLOGY STACK -->
+        <section class="d-sec" id="stack">
+          <div class="d-sec-head"><span class="d-num">06</span><h2>TECHNOLOGY <span class="outline">STACK</span></h2></div>
+          <table class="spec-table">
+            <tbody>
+              <tr><th>LANGUAGE</th><td><strong>Python ≥ 3.10, &lt; 3.13</strong> · Poetry 管理（包名 <code class="inline">intelligent-agent-project</code>）</td></tr>
+              <tr><th>API / CLI</th><td>FastAPI · Uvicorn · Starlette · Pydantic v2 · pydantic-settings</td></tr>
+              <tr><th>LLM</th><td><strong>OpenAI SDK · Anthropic SDK</strong> · DeepSeek / OpenAI / OpenAI-Compatible / 讯飞星火适配器 · tiktoken · tenacity 重试</td></tr>
+              <tr><th>STORAGE</th><td><strong>SQLAlchemy 2 + PostgreSQL 13</strong>（docker-compose 只起 postgres:13）</td></tr>
+              <tr><th>DESKTOP</th><td><strong>PyQt</strong> 桌面端 + <strong>Tauri</strong> 桌面端（React + TypeScript + Vite）</td></tr>
+              <tr><th>UTILS</th><td>httpx · aiohttp · orjson · PyYAML · python-dotenv</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <!-- 07 OPEN SOURCE -->
+        <section class="d-sec" id="open-source">
+          <div class="d-sec-head"><span class="d-num">07</span><h2>OPEN <span class="outline">SOURCE</span></h2></div>
+          <p class="d-p">
+            cool-agent 以 MIT 协议开源。数据库部分只需用 <code class="inline">docker compose up -d</code> 启动仓库自带的 PostgreSQL 13，
+            并在 <code class="inline">.env</code> 中配置 <code class="inline">POSTGRES_USER</code> / <code class="inline">POSTGRES_PASSWORD</code> /
+            <code class="inline">POSTGRES_DB</code> / <code class="inline">POSTGRES_PORT</code>；其余运行参数在
+            <code class="inline">src/config/settings.py</code> 中集中管理。模型提供方的 API Key 通过环境变量配置，不随代码提交。
           </p>
+          <div class="d-callout">
+            <span class="mono">REPOSITORY &amp; LICENSE</span>
+            <a href="https://github.com/easy12138s/cool-agent" target="_blank" rel="noopener">github.com/easy12138s/cool-agent ↗</a> · MIT · v0.1.0
+          </div>
         </section>
 
       </article>
@@ -253,8 +348,12 @@
     <div class="footer-big" aria-hidden="true">LET'S BUILD.</div>
     <div class="footer-meta mono">
       <span>© 2026 EASY12138S</span>
-      <span>DESIGNED &amp; BUILT LOCALLY · VANILLA HTML / CSS / JS</span>
-      <a href="#top">BACK TO TOP ↑</a>
+      <span>BUILT WITH CURIOSITY. ENGINEERED WITH PURPOSE.</span>
+      <span class="footer-links">
+        <a href="https://github.com/easy12138s" target="_blank" rel="noopener">GITHUB ↗</a>
+        <a href="mailto:easy2022163@163.com">EMAIL ↗</a>
+        <a href="#top">TOP ↑</a>
+      </span>
     </div>
   </footer>
 

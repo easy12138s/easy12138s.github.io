@@ -3,27 +3,50 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>MemLake — 研发团队的共享知识图谱底座 · easy12138s</title>
-  <meta name="description" content="MemLake 是从 ReqRadar 记忆与检索模块独立出来的团队共享知识图谱底座：每个角色的 AI 通过同一份 MCP 服务读写结构化知识，自动沉淀、集中消费。">
+  <title>MemLake — 面向 AI Agent 的共享知识基础设施 · Easy</title>
+  <meta name="description" content="MemLake 是面向 AI Agent 的共享知识基础设施：通过统一的 MCP 接口让不同 Agent 持续沉淀、检索、关联和共享项目知识。三容器部署，单 PostgreSQL 承载关系、向量与图。">
+  <meta name="author" content="Easy (easy12138s)">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="canonical" href="https://easy12138s.github.io/projects/memlake/">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="MemLake — 研发团队的共享知识图谱底座。">
-  <meta property="og:description" content="从 ReqRadar 拆出的记忆与检索内核：MCP 网关 + PostgreSQL（关系 / 向量 / 图）+ Embedding 服务，三个容器即可运行。">
+  <meta property="og:site_name" content="easy12138s">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="MemLake — Shared Knowledge Infrastructure for AI Agents">
+  <meta property="og:description" content="让不同 Agent 在各自的工作过程中持续沉淀、检索、关联和共享项目知识——分布式地建，集中式地用。">
   <meta property="og:url" content="https://easy12138s.github.io/projects/memlake/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="MemLake — Shared Knowledge Infrastructure for AI Agents">
+  <meta name="twitter:description" content="面向 AI Agent 的共享知识基础设施。MCP 网关 + PostgreSQL（关系 / 向量 / 图）+ Embedding 服务。">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/css/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareSourceCode",
+    "name": "MemLake",
+    "description": "面向 AI Agent 的共享知识基础设施：MCP 网关、PostgreSQL 三合一存储与 Embedding 服务。",
+    "url": "https://easy12138s.github.io/projects/memlake/",
+    "codeRepository": "https://github.com/easy12138s/MemLake",
+    "programmingLanguage": "Python",
+    "license": "https://opensource.org/licenses/MIT",
+    "author": {"@type": "Person", "name": "Easy", "url": "https://easy12138s.github.io/"}
+  }
+  </script>
 </head>
 <body id="top">
   <div class="grain" aria-hidden="true"></div>
   <div class="spotlight" aria-hidden="true"></div>
 
   <header class="topbar">
-    <a class="brand" href="/">
+    <a class="brand" href="/" aria-label="easy12138s — home">
       <span class="brand-mark" aria-hidden="true"></span>
       <span class="brand-name">EASY12138S</span>
     </a>
     <nav class="nav" aria-label="主导航">
-      <a class="is-active" href="/projects/" aria-current="true"><span class="nav-idx">01</span> WORK</a>
-      <a href="/about/"><span class="nav-idx">02</span> ABOUT</a>
+      <a href="/">HOME</a>
+      <a class="is-active" href="/projects/" aria-current="true">PROJECTS</a>
+      <a href="/#engineering">ENGINEERING</a>
+      <a href="/about/">ABOUT</a>
     </nav>
     <a class="topbar-gh" href="https://github.com/easy12138s" target="_blank" rel="noopener">GITHUB ↗</a>
   </header>
@@ -31,27 +54,30 @@
   <main>
     <header class="detail-head">
       <nav class="crumbs" aria-label="面包屑">
-        <a href="/">HOME</a><span class="sep">/</span><a href="/projects/">WORK</a><span class="sep">/</span><span class="cur">MEMLAKE</span>
+        <a href="/">HOME</a><span class="sep">/</span><a href="/projects/">PROJECTS</a><span class="sep">/</span><span class="cur">MEMLAKE</span>
       </nav>
 
       <div class="detail-kicker">
-        <span class="proj-badge">02 / MEMORY INFRASTRUCTURE</span>
-        <span>PYTHON</span><span>2026</span><span>★ 6</span><span>SPIN-OFF FROM REQRADAR</span>
+        <span class="proj-badge">02 / SHARED KNOWLEDGE INFRASTRUCTURE</span>
+        <span>PYTHON</span><span>2026</span><span>★ 6</span><span>MIT</span><span>v1.0.0</span>
       </div>
 
       <h1 class="detail-title">MEMLAKE<i class="dot">.</i></h1>
-      <p class="detail-tagline">研发团队的共享知识图谱底座。</p>
+      <p class="detail-tagline">
+        Shared Knowledge Infrastructure for AI Agents.
+        <small>面向 AI Agent 的共享知识基础设施 — 分布式地建，集中式地用。</small>
+      </p>
 
       <div class="detail-actions">
         <a class="btn" href="https://github.com/easy12138s/MemLake" target="_blank" rel="noopener">VIEW ON GITHUB <span>↗</span></a>
-        <a class="btn btn-ghost" href="#why">WHY IT EXISTS <span>↓</span></a>
+        <a class="btn btn-ghost" href="#architecture">ARCHITECTURE <span>↓</span></a>
       </div>
 
       <div class="detail-banner">
-        <div><span class="k">POSITION</span><span class="v">共享记忆底座</span></div>
+        <div><span class="k">POSITION</span><span class="v">共享知识基础设施</span></div>
         <div><span class="k">SURFACE</span><span class="v">MCP 网关</span></div>
-        <div><span class="k">STORAGE</span><span class="v">PG 单实例</span></div>
-        <div><span class="k">DEPLOY</span><span class="v accent">3 容器</span></div>
+        <div><span class="k">STORAGE</span><span class="v">PG 17 单实例</span></div>
+        <div><span class="k">DEPLOY</span><span class="v accent">3 containers</span></div>
       </div>
     </header>
 
@@ -60,43 +86,49 @@
         <div class="side-block">
           <span class="side-key">ON THIS PAGE</span>
           <nav class="toc">
-            <a href="#why"><span>01</span> 为什么需要 MemLake</a>
-            <a href="#how"><span>02</span> 它是怎么工作的</a>
-            <a href="#architecture"><span>03</span> 架构与角色</a>
-            <a href="#retrieval"><span>04</span> 检索与治理</a>
-            <a href="#deploy"><span>05</span> 部署与接入</a>
-            <a href="#lineage"><span>06</span> 与 ReqRadar 的关系</a>
+            <a href="#overview"><span>01</span> Overview</a>
+            <a href="#problem"><span>02</span> Problem</a>
+            <a href="#architecture"><span>03</span> Architecture</a>
+            <a href="#highlights"><span>04</span> Engineering Highlights</a>
+            <a href="#interfaces"><span>05</span> Interfaces &amp; Flow</a>
+            <a href="#stack"><span>06</span> Technology Stack</a>
+            <a href="#open-source"><span>07</span> Open Source</a>
           </nav>
         </div>
         <div class="side-block">
           <span class="side-key">INFO</span>
           <dl class="meta-list">
-            <div><dt>TYPE</dt><dd>团队共享知识图谱 / MCP 服务</dd></div>
-            <div><dt>ORIGIN</dt><dd>拆自 ReqRadar 的记忆与检索模块</dd></div>
+            <div><dt>TYPE</dt><dd>面向 AI Agent 的共享知识基础设施</dd></div>
+            <div><dt>ORIGIN</dt><dd>从 ReqRadar 记忆与检索模块拆出，独立演进</dd></div>
             <div><dt>MCP</dt><dd>http://localhost:8000/mcp</dd></div>
             <div><dt>REPO</dt><dd><a href="https://github.com/easy12138s/MemLake" target="_blank" rel="noopener">easy12138s/MemLake ↗</a></dd></div>
           </dl>
         </div>
         <div class="side-block">
           <span class="side-key">KEYWORDS</span>
-          <ul class="chips mono"><li>Knowledge Graph</li><li>MCP</li><li>pgvector</li><li>Apache AGE</li><li>RRF + Rerank</li></ul>
+          <ul class="chips mono">
+            <li>Shared Agent Memory</li><li>Knowledge Graph</li><li>Hybrid Retrieval</li><li>RRF + Rerank</li><li>MCP</li><li>pgvector</li><li>Apache AGE</li>
+          </ul>
         </div>
       </aside>
 
       <article class="detail-body">
 
-        <!-- 01 WHY -->
-        <section class="d-sec" id="why">
-          <div class="d-sec-head"><span class="d-num">01</span><h2>WHY <span class="outline">MEMLAKE</span></h2></div>
-          <p class="d-lead">团队里每个人都在用 AI 工具，但每个人的 AI 都是孤岛。</p>
-          <ul class="d-list">
-            <li><strong>PM 的上下文留在 PM 的会话里</strong> —— PRD、影响分析、冲突检测都随聊天窗口消失，开发接手时只能从头贴文档或重新检索。</li>
-            <li><strong>「老张写的模块只有老张的 AI 知道」</strong> —— 老张休假，别人接手只知道代码长什么样，不知道当初为什么选方案 A、踩过哪些坑、设计意图是什么。</li>
-            <li><strong>传统文档库彼此孤立</strong> —— 一篇篇文档之间没有关联，AI 不知道文档之间的关系，更不知道改一个需求会影响哪篇文档、哪块代码。</li>
-          </ul>
+        <!-- 01 OVERVIEW -->
+        <section class="d-sec" id="overview">
+          <div class="d-sec-head"><span class="d-num">01</span><h2>OVER<span class="outline">VIEW</span></h2></div>
+          <p class="d-lead">MemLake 是面向 AI Agent 的共享知识基础设施：通过统一的知识管理与 MCP 接口，让不同 Agent 在各自的工作过程中持续沉淀、检索、关联和共享项目知识。</p>
           <p class="d-p">
-            MemLake 的答案很直接：<strong>让团队共享一份知识记忆，而且不需要专人维护</strong>。
-            不单独部署一个「知识管理员 Agent」——每个人本来就在用 AI 干活，让他们的产出自动沉淀进共享图谱。
+            团队里每个角色都在用 AI 工具：PM 的 AI 梳理需求，开发的 AI 写代码。MemLake 让这些 AI 的产出自动进入同一份知识图谱——
+            <strong>7 类知识节点</strong>（项目画像、需求、代码片段、实现方案、设计意图、决策、踩坑）与
+            <strong>12 类关系边</strong>（implements、depends_on、realized_by、embodies、traces_to、conflicts_with 等）。
+            任何接入同一 MCP 网关的 Agent，都可以按自己的角色权限检索和消费这份知识。
+          </p>
+          <p class="d-p">
+            它不只是传统 RAG 系统，也不只是知识图谱数据库。MemLake 关注的是如何为不同 Agent 提供统一的知识底座，
+            使知识能够<strong>跨任务、跨会话、跨 Agent</strong>持续积累与利用：
+            写入通过 Access Key、RBAC、冲突检测与审批进入图谱，读取通过向量、中文全文、Exact 与图遍历组合检索。
+            项目从 ReqRadar 的记忆与检索模块独立演进而来，但作为独立项目维护与部署。
           </p>
           <div class="d-callout">
             <span class="mono">DESIGN PRINCIPLE</span>
@@ -104,23 +136,26 @@
           </div>
         </section>
 
-        <!-- 02 HOW -->
-        <section class="d-sec" id="how">
-          <div class="d-sec-head"><span class="d-num">02</span><h2>HOW IT <span class="outline">WORKS</span></h2></div>
-          <p class="d-p">一次典型的读写，会经过这样一条链路：</p>
-          <ol class="step-list">
-            <li><span class="step-n">01</span><div><b>上游 MCP 客户端</b><span class="d">Cursor、Claude Code、TRAE 等支持 MCP 的 AI 编程工具，直接连到同一个 MCP 网关。</span></div></li>
-            <li><span class="step-n">02</span><div><b>认证</b><span class="d">请求携带 Access Key（<code class="inline">X-MCP-Key: ak_xxx.xxx</code>），网关以 bcrypt 校验；Key 可以随时吊销。</span></div></li>
-            <li><span class="step-n">03</span><div><b>RBAC 工具面裁剪</b><span class="d">AI 只能看到当前 Key 角色对应的工具：pm 18 个、dev 11 个、admin 32 个、read_only 8 个。</span></div></li>
-            <li><span class="step-n">04</span><div><b>限流与审计</b><span class="d">令牌桶限流 100 QPS，所有调用留下审计记录。</span></div></li>
-            <li><span class="step-n">05</span><div><b>审批与入库</b><span class="d">PM / Dev 的写入默认走审批流，宽松模式下仅在无冲突时自动入库；审批通过后统一写入 PostgreSQL 并异步 reindex。</span></div></li>
-            <li><span class="step-n">06</span><div><b>检索消费</b><span class="d">任意角色的 AI 用同一套检索能力取回相关知识、关系与来源，拿到的是团队共同维护的那一份记忆。</span></div></li>
-          </ol>
+        <!-- 02 PROBLEM -->
+        <section class="d-sec" id="problem">
+          <div class="d-sec-head"><span class="d-num">02</span><h2>PROB<span class="outline">LEM</span></h2></div>
+          <p class="d-lead">团队里每个人都在用 AI 工具，但每个人的 AI 都是孤岛。</p>
+          <ul class="d-list">
+            <li><strong>PM 的上下文留在 PM 的会话里</strong> —— PRD、影响分析、冲突检测都随聊天窗口消失，开发接手时只能从头贴文档或重新检索。</li>
+            <li><strong>「老张写的模块只有老张的 AI 知道」</strong> —— 老张休假，别人接手只知道代码长什么样，不知道当初为什么选方案 A、踩过哪些坑、设计意图是什么。</li>
+            <li><strong>传统文档库彼此孤立</strong> —— 一篇篇文档之间没有关联，AI 不知道文档之间的关系，更不知道改一个需求会影响哪篇文档、哪块代码。</li>
+          </ul>
+          <p class="d-p">
+            传统 RAG 能取回相关片段，但不理解片段之间的关系；知识图谱能表达关系，却通常需要专人持续维护，在真实团队里很难坚持下去。
+            MemLake 的答案很直接：<strong>让团队共享一份知识记忆，而且不需要专人维护</strong>。
+            不单独部署一个「知识管理员 Agent」——每个人本来就在用 AI 干活，让他们的产出自动沉淀进共享图谱。
+          </p>
+          <p class="d-p">它适合这样的团队：成员各自使用支持 MCP 的 AI 编程 / 办公工具（Cursor、Claude Code、TRAE 等）；有持续迭代的项目，需求、实现、决策与踩坑值得沉淀复用；希望知识治理有门槛，但不希望增加专职维护人力。</p>
         </section>
 
         <!-- 03 ARCHITECTURE -->
         <section class="d-sec" id="architecture">
-          <div class="d-sec-head"><span class="d-num">03</span><h2>ARCHITECTURE &amp; <span class="outline">ROLES</span></h2></div>
+          <div class="d-sec-head"><span class="d-num">03</span><h2>ARCHI<span class="outline">TECTURE</span></h2></div>
           <p class="d-p">
             整个系统收敛成 <strong>三个容器</strong>，把复杂度压在 PostgreSQL 一个实例里：
             关系表、1024 维向量、中文全文索引与知识图谱共处一库，部署只需要一台能跑 Docker 的机器。
@@ -142,7 +177,7 @@
               <div class="arch-nodes">
                 <div class="arch-node hot"><b>Mem Lake App</b><span>FastMCP 4.0 · Streamable HTTP</span></div>
                 <div class="arch-node"><b>AccessKey 认证</b><span>bcrypt</span></div>
-                <div class="arch-node"><b>RBAC 工具面</b><span>pm 18 / dev 11 / admin 32 / read_only 8</span></div>
+                <div class="arch-node"><b>RBAC 工具面</b><span>admin 32 / pm 18 / dev 11 / read_only 8</span></div>
                 <div class="arch-node"><b>限流</b><span>令牌桶 · 100 QPS</span></div>
                 <div class="arch-node"><b>审计 &amp; 审批流</b><span>四层冲突检测</span></div>
               </div>
@@ -152,13 +187,13 @@
               <span class="arch-row-label">STORAGE &amp; AI</span>
               <div class="arch-nodes">
                 <div class="arch-node hot"><b>PostgreSQL 17</b><span>pgvector + Apache AGE + zhparser</span></div>
-                <div class="arch-node"><b>Embedding 服务</b><span>Qwen3-Embedding-0.6B · 可选 rerank</span></div>
+                <div class="arch-node"><b>Embedding 服务</b><span>Qwen3-Embedding-0.6B · 可选 bge-reranker-base</span></div>
               </div>
             </div>
             <div class="arch-row">
               <span class="arch-row-label">IN ONE PG</span>
               <div class="arch-nodes">
-                <div class="arch-node"><b>knowledge_node</b><span>结构化知识 · 关系表</span></div>
+                <div class="arch-node"><b>knowledge_node</b><span>结构化知识主表</span></div>
                 <div class="arch-node"><b>node_embedding</b><span>1024 维多向量 · HNSW</span></div>
                 <div class="arch-node"><b>tsvector + zhparser</b><span>中文全文检索</span></div>
                 <div class="arch-node"><b>mem_lake_graph</b><span>Apache AGE 图 · 节点与边</span></div>
@@ -169,64 +204,89 @@
 
           <div class="cap-grid">
             <div class="cap-card">
-              <span class="cap-idx">ROLE / PM</span>
-              <h3>需求与关系治理 · 18 工具</h3>
+              <span class="cap-idx">ROLE / ADMIN · 32 工具</span>
+              <h3>审批、授权与画像治理</h3>
+              <p>负责审批、Key 授权、项目画像、审计、图统计与重索引；不持有 PM / Dev 的写入工具——审批人不同时是提交人。</p>
+            </div>
+            <div class="cap-card">
+              <span class="cap-idx">ROLE / PM · 18 工具</span>
+              <h3>需求发布与关系治理</h3>
               <p>负责需求发布与知识之间的关系治理；写入默认走审批，宽松模式下仅在无冲突时自动入库。</p>
             </div>
             <div class="cap-card">
-              <span class="cap-idx">ROLE / DEV</span>
-              <h3>研发产物提交 · 11 工具</h3>
+              <span class="cap-idx">ROLE / DEV · 11 工具</span>
+              <h3>研发产物提交</h3>
               <p>在开发过程中提交代码、方案、设计意图、决策与踩坑记录，让研发产出自动进入共享图谱。</p>
             </div>
             <div class="cap-card">
-              <span class="cap-idx">ROLE / ADMIN</span>
-              <h3>审批、授权与画像 · 32 工具</h3>
-              <p>负责审批、Key 授权、项目画像与查询；不代替 PM / Dev 写入，项目画像由 admin 直写。</p>
-            </div>
-            <div class="cap-card">
-              <span class="cap-idx">ROLE / READ_ONLY</span>
-              <h3>只读消费 · 8 工具</h3>
+              <span class="cap-idx">ROLE / READ_ONLY · 8 工具</span>
+              <h3>只读消费</h3>
               <p>只暴露检索与查询类工具，适合只需要读取团队记忆、不参与写入的 Agent 或外部集成。</p>
             </div>
           </div>
         </section>
 
-        <!-- 04 RETRIEVAL -->
-        <section class="d-sec" id="retrieval">
-          <div class="d-sec-head"><span class="d-num">04</span><h2>RETRIEVAL &amp; <span class="outline">GOVERNANCE</span></h2></div>
-          <p class="d-lead">检索不是「向量一把梭」，写入也不是「想说啥就说啥」。</p>
+        <!-- 04 ENGINEERING HIGHLIGHTS -->
+        <section class="d-sec" id="highlights">
+          <div class="d-sec-head"><span class="d-num">04</span><h2>ENGINEERING <span class="outline">HIGHLIGHTS</span></h2></div>
+          <p class="d-p">MemLake 的工程重点不在「接一个数据库」，而在于让多个 Agent 的写入可治理、检索可降级、运行可观测。</p>
 
-          <div class="sub-head" style="margin-top:8px;">
-            <span class="sub-idx">READ PATH</span>
-            <h3 class="sub-title">混合检索流程</h3>
+          <div class="hl-block">
+            <div class="hl-head">
+              <span class="hl-num">H / 01</span>
+              <h3 class="hl-title">单 PostgreSQL 承载节点、向量、全文与图，审批事务共写</h3>
+            </div>
+            <div class="hl-row"><span class="hl-k">Problem</span><p>团队知识既要按关系追踪（需求 → 代码 → 方案 → 设计意图），又要按语义和精确标识符检索；拆成多个存储会带来同步与一致性问题。</p></div>
+            <div class="hl-row"><span class="hl-k">Decision</span><p>PostgreSQL 17 单实例同时承载关系表、pgvector 向量、Apache AGE 图与 zhparser 中文全文；向量写入异步补全，不阻塞审批响应。</p></div>
+            <div class="hl-row"><span class="hl-k">Implementation</span><p><code class="inline">knowledge_node</code> 是知识主表；<code class="inline">node_embedding</code> 按 content、标题与属性生成多条 1024 维向量并建 HNSW 索引；AGE 图存节点投影与关系边。审批通过时在同一事务内写入节点、AGE 图节点/边、状态流转与 <code class="inline">target_id</code> 回填；提交后异步入队 <code class="inline">reindex_task</code>，后台 worker 批量向量化，启动期对账孤儿任务。</p></div>
+            <div class="hl-row"><span class="hl-k">Trade-offs</span><p>向量检索存在最终一致窗口，需要队列、状态查询与全量重嵌兜底；换来审批写入响应稳定与同库事务一致性。</p></div>
+            <div class="hl-row result"><span class="hl-k">Result</span><p>三个容器即可本地部署；关系、向量、全文与图数据在同一数据库内闭环，不需要额外同步组件。</p></div>
           </div>
-          <ol class="step-list" style="margin-top:16px;">
-            <li><span class="step-n">01</span><div><b>三路并行召回</b><span class="d">向量召回（pgvector + HNSW）+ 中文全文检索（tsvector + zhparser）+ 代码标识符 Exact 精确匹配，同时发出。</span></div></li>
-            <li><span class="step-n">02</span><div><b>RRF 融合</b><span class="d">用 Reciprocal Rank Fusion 把多路结果合并成一个统一排序。</span></div></li>
-            <li><span class="step-n">03</span><div><b>Rerank 精排</b><span class="d">可选 rerank 对候选做二次精排，按需开启。</span></div></li>
-            <li><span class="step-n">04</span><div><b>图遍历</b><span class="d">实体关系与影响链路交给 Apache AGE 图遍历独立执行，与文本检索互不干扰。</span></div></li>
-          </ol>
 
-          <div class="sub-head" style="margin-top:30px;">
-            <span class="sub-idx">WRITE PATH</span>
-            <h3 class="sub-title">写入治理</h3>
+          <div class="hl-block">
+            <div class="hl-head">
+              <span class="hl-num">H / 02</span>
+              <h3 class="hl-title">多路融合检索与可降级 Rerank</h3>
+            </div>
+            <div class="hl-row"><span class="hl-k">Problem</span><p>单一向量检索容易漏掉精确的代码标识符与术语；纯全文检索又无法理解语义，团队知识需要多种召回信号。</p></div>
+            <div class="hl-row"><span class="hl-k">Decision</span><p>向量、中文全文与 Exact 三路并行召回，经 RRF 融合排序，可选 bge-reranker-base 精排；AGE 图遍历作为独立路径返回。</p></div>
+            <div class="hl-row"><span class="hl-k">Implementation</span><p><code class="inline">search/fusion.py</code> 用 <code class="inline">asyncio.gather</code> 并行执行 pgvector 归一化内积（HNSW）、tsvector + zhparser 全文与代码标识符 Exact（仅在提取到高置信类名/函数名/路径时启用）；统一 <code class="inline">FilterSpec</code> 编译到各引擎以保证隔离条件一致。Rerank 的 query 超出 pair token 预算时返回 422 <code class="inline">query_token_budget_exceeded</code>，fusion 降级为 RRF 原序并记录 <code class="inline">rerank_status=query_token_budget_exceeded</code> 与 <code class="inline">degraded=true</code>。</p></div>
+            <div class="hl-row"><span class="hl-k">Trade-offs</span><p>RRF、rerank 与并行召回增加链路耗时与调参成本（冲突检测阈值也需随模型校准）；显式降级路径保证服务可用性优先。</p></div>
+            <div class="hl-row result"><span class="hl-k">Result</span><p>检索结果稳定，降级状态不改变 MCP 出参；每次慢调用可通过审计日志中的并行召回、各引擎、融合与 rerank 阶段耗时进行归因。</p></div>
           </div>
-          <ul class="d-list" style="margin-top:18px;">
-            <li><strong>四层冲突检测</strong>：新知识进入审批流之前先过冲突检查，避免重复、冲突或过期的内容污染图谱；</li>
-            <li><strong>事务共写</strong>：审批通过后，知识节点、pgvector 向量与 AGE 图边在同一事务内写入；</li>
-            <li><strong>异步 reindex</strong>：事务提交后异步刷新检索索引，不阻塞写入响应；</li>
-            <li><strong>凭据可吊销</strong>：Access Key 泄露或人员变动时直接吊销，工具面与审计记录自然隔离。</li>
-          </ul>
+
+          <div class="hl-block">
+            <div class="hl-head">
+              <span class="hl-num">H / 03</span>
+              <h3 class="hl-title">写入治理：四层冲突检测 + 审批流 + 幂等审计</h3>
+            </div>
+            <div class="hl-row"><span class="hl-k">Problem</span><p>多个 Agent 自动写入很容易制造重复、冲突或过期知识；完全自动入库会污染图谱，完全依赖人工整理又不可持续。</p></div>
+            <div class="hl-row"><span class="hl-k">Decision</span><p>写操作先形成待审批批次，经过四层冲突检测；无冲突可自动入库，有冲突升级人工审批；按 Access Key 可选宽松模式，并保留全局熔断开关。</p></div>
+            <div class="hl-row"><span class="hl-k">Implementation</span><p>L0 硬判定（同候选域同类型关键标识完全相同）→ L1 硬门控（FilterSpec 限定项目 / system + 类型 + approved）→ L2 关键属性比对 → L3 内容语义相似度（默认阈值 0.85，可用脚本按模型重新标定）。<code class="inline">(submitted_by, batch_type, operation_id)</code> 唯一幂等；<code class="inline">audit_log</code> append-only，记录 actor、tool、args、耗时与结果状态，并同步 Prometheus 指标；细粒度计时合并进同一条审计 INSERT 的 JSONB detail。</p></div>
+            <div class="hl-row"><span class="hl-k">Trade-offs</span><p>审批增加了写入摩擦与延迟，宽松模式需要谨慎开启（<code class="inline">LAX_MODE_ENABLED</code> 可紧急熔断）；换来知识质量与可追溯性。</p></div>
+            <div class="hl-row result"><span class="hl-k">Result</span><p>PM / Dev 的写入默认走审批，admin 负责审批与治理；所有工具调用都有审计记录，重复提交不会产生重复批次。</p></div>
+          </div>
+
+          <div class="hl-block">
+            <div class="hl-head">
+              <span class="hl-num">H / 04</span>
+              <h3 class="hl-title">MCP 网关：认证、RBAC 工具面、限流与审计四层中间件</h3>
+            </div>
+            <div class="hl-row"><span class="hl-k">Problem</span><p>多个 Agent 通过 MCP 接入，需要在一个入口完成认证、权限裁剪、限流与审计，不能把全部工具和密钥暴露给所有客户端。</p></div>
+            <div class="hl-row"><span class="hl-k">Decision</span><p>FastMCP 4.0 Streamable HTTP + 四层中间件；按角色生成可见工具面，Key 明文不落库，可随时吊销或轮换。</p></div>
+            <div class="hl-row"><span class="hl-k">Implementation</span><p><code class="inline">AccessKeyAuthMiddleware</code>（X-MCP-Key → bcrypt 校验，附带协议版本校验）→ <code class="inline">RBACMiddleware</code>（tools/list 按角色过滤，非本角色工具不可见）→ <code class="inline">RateLimitMiddleware</code>（per-Key 令牌桶，默认 100 QPS）→ <code class="inline">AuditLogMiddleware</code>（记录 actor / tool / args / 耗时 / 状态并上报 Prometheus）。三角色 <code class="inline">SKILL.md</code> 随镜像作为 MCP Resource 分发；Key 支持 projects / systems 两级 scope。</p></div>
+            <div class="hl-row"><span class="hl-k">Trade-offs</span><p>角色工具面是固定映射，新增工具需要同步维护 RBAC 定义；换来最小权限、清晰职责边界与可审计性。</p></div>
+            <div class="hl-row result"><span class="hl-k">Result</span><p>每个角色按 Key 看到不同工具面（admin 32 / pm 18 / dev 11 / read_only 8）；只读 Key 可安全提供给只消费知识的 Agent。</p></div>
+          </div>
         </section>
 
-        <!-- 05 DEPLOY -->
-        <section class="d-sec" id="deploy">
-          <div class="d-sec-head"><span class="d-num">05</span><h2>DEPLOY &amp; <span class="outline">CONNECT</span></h2></div>
-          <p class="d-p">克隆仓库后，配置环境变量并启动三个容器：</p>
-          <div class="code-label"><span>TERMINAL</span><span>REPO ROOT</span></div>
-          <pre class="code-block"><span class="g">cp</span> .env.example .env
-<span class="g">docker compose</span> --env-file .env -f deploy/docker-compose.yml up -d --build</pre>
-          <p class="d-p">服务起来后，在任意支持 Streamable HTTP 的 MCP 客户端里加入这段配置：</p>
+        <!-- 05 INTERFACES & FLOW -->
+        <section class="d-sec" id="interfaces">
+          <div class="d-sec-head"><span class="d-num">05</span><h2>INTERFACES &amp; <span class="outline">FLOW</span></h2></div>
+          <p class="d-p">
+            MemLake 是无头（headless）MCP 服务，没有 Web 产品界面——它通过 MCP 协议直接接入现有 AI 工具。
+            以下为仓库中的真实 MCP 客户端配置与读写链路，而不是产品截图。
+          </p>
           <div class="code-label"><span>MCP CLIENT CONFIG</span><span>JSON</span></div>
           <pre class="code-block">{
   <span class="g">"mcpServers"</span>: {
@@ -236,27 +296,62 @@
     }
   }
 }</pre>
-          <p class="d-p">
-            把 <code class="inline">ak_xxx.xxx</code> 换成在 MemLake 里签发的 Access Key，对应角色决定这个客户端能看到哪些工具、能否写入以及是否需要审批。
-            仓库里还附带了 <code class="inline">DEPLOYMENT.md</code> 与中文 Wiki（项目定位、核心概念、工具手册）。
-          </p>
+          <p class="d-p">把 <code class="inline">ak_xxx.xxx</code> 换成在 MemLake 里签发的 Access Key；对应角色决定这个客户端能看到哪些工具、能否写入以及是否需要审批。</p>
+
+          <div class="sub-head gap-top">
+            <span class="sub-idx">WRITE PATH</span>
+            <h3 class="sub-title">写入：从提交到入库</h3>
+          </div>
+          <ol class="step-list">
+            <li><span class="step-n">01</span><div><b>角色 AI 提交</b><span class="d">PM 发布需求与关系；Dev 提交代码片段、方案、设计意图、决策与踩坑。</span></div></li>
+            <li><span class="step-n">02</span><div><b>认证、RBAC、限流与审计</b><span class="d">四层中间件按序执行；非本角色工具不可见，所有调用留下审计记录。</span></div></li>
+            <li><span class="step-n">03</span><div><b>冲突检测与审批</b><span class="d">四层冲突检测；无冲突可自动处理，有冲突升级人工审批；操作幂等。</span></div></li>
+            <li><span class="step-n">04</span><div><b>事务共写 + 异步向量补全</b><span class="d">节点、图边与状态在同一事务写入；向量由后台 reindex worker 异步补全。</span></div></li>
+          </ol>
+
+          <div class="sub-head gap-top">
+            <span class="sub-idx">READ PATH</span>
+            <h3 class="sub-title">读取：从召回到融合</h3>
+          </div>
+          <ol class="step-list">
+            <li><span class="step-n">01</span><div><b>三路并行召回</b><span class="d">pgvector 向量（HNSW）+ zhparser 中文全文 + 代码标识符 Exact。</span></div></li>
+            <li><span class="step-n">02</span><div><b>RRF 融合 + 可选 Rerank</b><span class="d">统一排序后按需精排；rerank 超预算时降级为 RRF 原序并记录状态。</span></div></li>
+            <li><span class="step-n">03</span><div><b>图遍历独立返回</b><span class="d">AGE 关系路径与影响链路独立执行，不与文本召回混排。</span></div></li>
+            <li><span class="step-n">04</span><div><b>返回给任意角色的 Agent</b><span class="d">"需求 → 实现代码 → 方案 → 设计意图" 可沿真实关系边获取。</span></div></li>
+          </ol>
         </section>
 
-        <!-- 06 LINEAGE -->
-        <section class="d-sec" id="lineage">
-          <div class="d-sec-head"><span class="d-num">06</span><h2>SPIN-OFF FROM <span class="outline">REQRADAR</span></h2></div>
+        <!-- 06 TECHNOLOGY STACK -->
+        <section class="d-sec" id="stack">
+          <div class="d-sec-head"><span class="d-num">06</span><h2>TECHNOLOGY <span class="outline">STACK</span></h2></div>
+          <table class="spec-table">
+            <tbody>
+              <tr><th>LANGUAGE</th><td><strong>Python ≥ 3.11</strong> · hatchling</td></tr>
+              <tr><th>MCP / HTTP</th><td><strong>FastMCP ≥ 4.0.0b1</strong>（Streamable HTTP）· Uvicorn · Starlette</td></tr>
+              <tr><th>STORAGE</th><td><strong>PostgreSQL 17</strong>（pgvector · Apache AGE · zhparser）· SQLAlchemy 2（async）· psycopg3 · Alembic</td></tr>
+              <tr><th>EMBEDDING</th><td><strong>Qwen3-Embedding-0.6B</strong>（1024 维，本地推理；可选 remote OpenAI 兼容 API）· bge-reranker-base（可选精排）</td></tr>
+              <tr><th>SECURITY / OPS</th><td>bcrypt Access Key · pydantic-settings · Prometheus · structlog · markitdown</td></tr>
+              <tr><th>DEPLOY</th><td>Docker Compose 三容器（PostgreSQL · Embedding · Mem Lake 应用）</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <!-- 07 OPEN SOURCE -->
+        <section class="d-sec" id="open-source">
+          <div class="d-sec-head"><span class="d-num">07</span><h2>OPEN <span class="outline">SOURCE</span></h2></div>
+          <p class="d-p">克隆仓库后，配置环境变量并启动三个容器：</p>
+          <div class="code-label"><span>TERMINAL</span><span>REPO ROOT</span></div>
+          <pre class="code-block"><span class="g">cp</span> .env.example .env
+<span class="g">docker compose</span> --env-file .env -f deploy/docker-compose.yml up -d --build</pre>
           <p class="d-p">
-            MemLake 不是从零写的另一个项目。它把 <strong>ReqRadar 的记忆与检索模块单独摘出来</strong>，
-            去掉了完整平台里的前端工作台、认知运行时和成组的业务服务，只保留「让 AI 共享一份结构化记忆」最必要的部分：
-            MCP 网关、PostgreSQL 三合一存储与 Embedding 服务。
+            服务启动后，在任意支持 Streamable HTTP 的 MCP 客户端里加入上面的配置即可接入。
+            仓库内附带了 <code class="inline">DEPLOYMENT.md</code> 与中文 Wiki（项目定位、核心概念、工具手册、部署与运维），
+            以及用于首次接入的 <code class="inline">memlake-bootstrap-admin</code> 与需求导入 CLI。
           </p>
-          <ul class="d-list">
-            <li><strong>ReqRadar</strong>：完整平台——项目认知、变更影响分析、知识管理、Web 工作台与多服务编排；</li>
-            <li><strong>MemLake</strong>：从 ReqRadar 延伸出的独立项目——更轻的团队知识图谱底座，三个容器即可运行，聚焦 MCP 读写与知识治理。</li>
-          </ul>
           <div class="d-callout">
             <span class="mono">RELATED PROJECT</span>
-            <a href="/projects/reqradar/" style="color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(198,255,0,.4);">ReqRadar — 项目认知与变更影响分析平台 →</a>
+            MemLake 与 ReqRadar 同属项目知识工程方向：ReqRadar 是完整的项目认知与变更影响分析平台，MemLake 是从其记忆与检索模块拆出、独立演进的共享知识基础设施。<br>
+            <a href="/projects/reqradar/">ReqRadar — 项目认知与变更影响分析平台 →</a>
           </div>
         </section>
 
@@ -278,8 +373,12 @@
     <div class="footer-big" aria-hidden="true">LET'S BUILD.</div>
     <div class="footer-meta mono">
       <span>© 2026 EASY12138S</span>
-      <span>DESIGNED &amp; BUILT LOCALLY · VANILLA HTML / CSS / JS</span>
-      <a href="#top">BACK TO TOP ↑</a>
+      <span>BUILT WITH CURIOSITY. ENGINEERED WITH PURPOSE.</span>
+      <span class="footer-links">
+        <a href="https://github.com/easy12138s" target="_blank" rel="noopener">GITHUB ↗</a>
+        <a href="mailto:easy2022163@163.com">EMAIL ↗</a>
+        <a href="#top">TOP ↑</a>
+      </span>
     </div>
   </footer>
 
