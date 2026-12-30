@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Engineering — Easy · Python Backend Engineer</title>
+  <meta name="description" content="Easy 的 Engineering 入口：围绕项目认知、共享知识、MCP 跨 Agent 上下文共享与 Agent Memory 的研究方向与计划中的工程笔记。">
+  <meta name="author" content="Easy (easy12138s)">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="canonical" href="https://easy12138s.github.io/engineering/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="easy12138s">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="Engineering — Easy · Python Backend Engineer">
+  <meta property="og:description" content="项目认知、共享知识、MCP 跨 Agent 上下文共享与 Agent Memory 的研究方向与计划中的工程笔记。">
+  <meta property="og:url" content="https://easy12138s.github.io/engineering/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Engineering — Easy · Python Backend Engineer">
+  <meta name="twitter:description" content="研究方向与计划中的工程笔记：项目认知、共享知识、MCP 与 Agent Memory。">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": "Engineering — Easy",
+    "url": "https://easy12138s.github.io/engineering/",
+    "author": {"@type": "Person", "name": "Easy", "jobTitle": "Python Backend Engineer · AI Agent Engineering", "url": "https://easy12138s.github.io/"}
+  }
+  </script>
+</head>
+<body id="top">
+  <div class="grain" aria-hidden="true"></div>
+  <div class="spotlight" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="easy12138s — home">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-name">EASY12138S</span>
+    </a>
+    <nav class="nav" aria-label="主导航">
+      <a href="/">HOME</a>
+      <a href="/projects/">PROJECTS</a>
+      <a class="is-active" href="/engineering/" aria-current="page">ENGINEERING</a>
+      <a href="/about/">ABOUT</a>
+    </nav>
+    <a class="topbar-gh" href="https://github.com/easy12138s" target="_blank" rel="noopener">GITHUB ↗</a>
+  </header>
+
+  <main>
+    <header class="page-head">
+      <nav class="crumbs" aria-label="面包屑">
+        <a href="/">HOME</a><span class="sep">/</span><span class="cur">ENGINEERING</span>
+      </nav>
+      <h1 class="page-title">ENGINEERING <span class="outline">NOTES</span></h1>
+      <p class="page-lead">
+        这里计划记录工程实践中的真实架构、实现细节与取舍。
+        目前还没有正式发布的文章——以下仅是正在整理的研究方向，不是已发表内容；
+        现阶段可以直接从开源项目与代码中查看实现。
+      </p>
+    </header>
+
+    <section class="about-page-section" id="topics">
+      <div class="sub-head">
+        <span class="sub-idx">(01)</span>
+        <h2 class="sub-title">RESEARCH <span class="outline">DIRECTIONS</span></h2>
+        <span class="sub-note">PLANNED · NOT PUBLISHED</span>
+      </div>
+
+      <p class="notes-lead gap-top-s">
+        第一批内容会围绕 Agent 长期记忆、项目认知、MCP 上下文共享与知识系统工程展开，
+        只记录真实架构、实现细节与工程取舍。
+      </p>
+
+      <div class="notes-list" data-reveal data-notes>
+        <div class="note-row"><span class="note-idx">01</span><span class="note-title">ReqRadar 架构演进与设计决策</span><span class="note-state">Planned</span></div>
+        <div class="note-row"><span class="note-idx">02</span><span class="note-title">MemLake 知识模型与检索策略</span><span class="note-state">Planned</span></div>
+        <div class="note-row"><span class="note-idx">03</span><span class="note-title">MCP 跨 Agent 上下文共享实践</span><span class="note-state">Planned</span></div>
+        <div class="note-row"><span class="note-idx">04</span><span class="note-title">AI Coding Agent 工程化实践</span><span class="note-state">Planned</span></div>
+        <div class="note-row"><span class="note-idx">05</span><span class="note-title">Agent Memory 与 Context Engineering</span><span class="note-state">Planned</span></div>
+        <div class="note-row"><span class="note-idx">06</span><span class="note-title">复杂软件项目知识组织方式</span><span class="note-state">Planned</span></div>
+      </div>
+
+      <div class="notes-foot" data-reveal>
+        <span>STATUS — PLANNED / IN PROGRESS</span>
+        <span>NO ARTICLES PUBLISHED YET</span>
+        <a href="https://github.com/easy12138s" target="_blank" rel="noopener">FOLLOW ON GITHUB ↗</a>
+      </div>
+    </section>
+
+    <section class="about-page-section" id="read">
+      <div class="sub-head">
+        <span class="sub-idx">(02)</span>
+        <h2 class="sub-title">READ THE <span class="outline">CODE</span></h2>
+        <span class="sub-note">REAL IMPLEMENTATION · OPEN SOURCE</span>
+      </div>
+      <div class="timeline">
+        <a class="timeline-row" href="/projects/reqradar/">
+          <span class="t-num">01</span>
+          <span class="t-name">ReqRadar</span>
+          <span class="t-desc">项目认知与变更影响分析平台：架构、工程决策、工作流与真实界面截图。</span>
+          <span class="t-arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="timeline-row" href="/projects/memlake/">
+          <span class="t-num">02</span>
+          <span class="t-name">MemLake</span>
+          <span class="t-desc">面向研发团队的共享知识基础设施：知识模型、检索、治理与 MCP 网关。</span>
+          <span class="t-arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-big" aria-hidden="true">LET'S BUILD.</div>
+    <div class="footer-meta mono">
+      <span>© 2026 EASY12138S</span>
+      <span>BUILT WITH CURIOSITY. ENGINEERED WITH PURPOSE.</span>
+      <span class="footer-links">
+        <a href="https://github.com/easy12138s" target="_blank" rel="noopener">GITHUB ↗</a>
+        <a href="mailto:easy2022163@163.com">EMAIL ↗</a>
+        <a href="#top">TOP ↑</a>
+      </span>
+    </div>
+  </footer>
+
+  <script src="/js/main.js"></script>
+</body>
+</html>

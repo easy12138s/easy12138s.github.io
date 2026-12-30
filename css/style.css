@@ -1748,6 +1748,9 @@ code.inline {
   letter-spacing: -0.008em;
 }
 .philo-intro span { color: var(--muted); }
+.philo-brief { margin: 0 0 18px; font-size: 11px; letter-spacing: 0.16em; color: var(--accent); }
+.philo-brief span { color: var(--muted); margin: 0 8px; }
+.philo-intro-second { margin-top: -18px; font-size: clamp(15px, 1.3vw, 19px); font-weight: 500; color: var(--soft); }
 .philo-flow {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

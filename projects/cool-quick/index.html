@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CoolQuick — 本地优先的智能剪贴板管理工具 · Easy</title>
+  <meta name="description" content="CoolQuick 是本地优先的桌面剪贴板管理工具：自动识别并分类剪贴板内容，悬浮窗快速访问，SQLite 本地存储，可选 AES-256-GCM 加密，支持 JSON / TXT / PDF 导出与自动归档。">
+  <meta name="author" content="Easy (easy12138s)">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="canonical" href="https://easy12138s.github.io/projects/cool-quick/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="easy12138s">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="CoolQuick — 本地优先的智能剪贴板管理工具">
+  <meta property="og:description" content="自动识别分类剪贴板内容，悬浮窗快速访问，本地 SQLite 存储与可选加密。">
+  <meta property="og:url" content="https://easy12138s.github.io/projects/cool-quick/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="CoolQuick — 本地优先的智能剪贴板管理工具">
+  <meta name="twitter:description" content="自动识别分类剪贴板内容，悬浮窗快速访问，本地 SQLite 存储与可选加密。">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareSourceCode",
+    "name": "CoolQuick",
+    "description": "本地优先的桌面剪贴板管理工具：自动识别并分类剪贴板内容，悬浮窗快速访问，SQLite 本地存储与可选 AES-256-GCM 加密。",
+    "url": "https://easy12138s.github.io/projects/cool-quick/",
+    "codeRepository": "https://github.com/easy12138s/cool-quick",
+    "programmingLanguage": ["TypeScript", "Rust"],
+    "license": "https://opensource.org/licenses/MIT",
+    "author": {"@type": "Person", "name": "Easy", "url": "https://easy12138s.github.io/"}
+  }
+  </script>
+</head>
+<body id="top">
+  <div class="grain" aria-hidden="true"></div>
+  <div class="spotlight" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="easy12138s — home">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-name">EASY12138S</span>
+    </a>
+    <nav class="nav" aria-label="主导航">
+      <a href="/">HOME</a>
+      <a class="is-active" href="/projects/" aria-current="true">PROJECTS</a>
+      <a href="/engineering/">ENGINEERING</a>
+      <a href="/about/">ABOUT</a>
+    </nav>
+    <a class="topbar-gh" href="https://github.com/easy12138s" target="_blank" rel="noopener">GITHUB ↗</a>
+  </header>
+
+  <main>
+    <header class="detail-head">
+      <nav class="crumbs" aria-label="面包屑">
+        <a href="/">HOME</a><span class="sep">/</span><a href="/projects/">PROJECTS</a><span class="sep">/</span><span class="cur">COOLQUICK</span>
+      </nav>
+
+      <div class="detail-kicker">
+        <span class="proj-badge subtle">03 / INDEPENDENT TOOL</span>
+        <span>TYPESCRIPT</span><span>RUST</span><span>TAURI v1</span><span>MIT</span><span>v0.1.0</span>
+      </div>
+
+      <h1 class="detail-title">COOLQUICK<i class="dot">.</i></h1>
+      <p class="detail-tagline">
+        A Local-First Clipboard Manager.
+        <small>自动识别、分类与收纳剪贴板内容，让记录零摩擦。</small>
+      </p>
+
+      <div class="detail-actions">
+        <a class="btn" href="https://github.com/easy12138s/cool-quick" target="_blank" rel="noopener">VIEW ON GITHUB <span>↗</span></a>
+        <a class="btn btn-ghost" href="#architecture">ARCHITECTURE <span>↓</span></a>
+      </div>
+
+      <div class="detail-banner">
+        <div><span class="k">POSITION</span><span class="v">桌面剪贴板工具</span></div>
+        <div><span class="k">CORE</span><span class="v">智能监听 + 分类</span></div>
+        <div><span class="k">STORAGE</span><span class="v">本地 SQLite</span></div>
+        <div><span class="k">STATUS</span><span class="v accent">v0.1.0</span></div>
+      </div>
+    </header>
+
+    <div class="detail-layout">
+      <aside class="detail-side" aria-label="页面导航与项目信息">
+        <div class="side-block">
+          <span class="side-key">ON THIS PAGE</span>
+          <nav class="toc">
+            <a href="#overview"><span>01</span> Overview</a>
+            <a href="#problem"><span>02</span> Problem</a>
+            <a href="#solution"><span>03</span> Solution</a>
+            <a href="#architecture"><span>04</span> Architecture</a>
+            <a href="#engineering"><span>05</span> Engineering</a>
+            <a href="#workflow"><span>06</span> Workflow</a>
+            <a href="#screenshots"><span>07</span> Screenshots</a>
+            <a href="#validation"><span>08</span> Validation</a>
+            <a href="#open-source"><span>09</span> Open Source</a>
+          </nav>
+        </div>
+        <div class="side-block">
+          <span class="side-key">INFO</span>
+          <dl class="meta-list">
+            <div><dt>TYPE</dt><dd>本地优先桌面剪贴板管理工具</dd></div>
+            <div><dt>STATUS</dt><dd>v0.1.0 · MIT</dd></div>
+            <div><dt>STACK</dt><dd>Tauri v1 · Rust · React 18 · TypeScript 5 · SQLite</dd></div>
+            <div><dt>PLATFORM</dt><dd>Windows（MSI / NSIS）· macOS / Linux 开发构建</dd></div>
+            <div><dt>REPO</dt><dd><a href="https://github.com/easy12138s/cool-quick" target="_blank" rel="noopener">easy12138s/cool-quick ↗</a></dd></div>
+          </dl>
+        </div>
+        <div class="side-block">
+          <span class="side-key">KEYWORDS</span>
+          <ul class="chips mono">
+            <li>Clipboard Manager</li><li>Tauri v1</li><li>Rust</li><li>SQLite</li><li>AES-256-GCM</li><li>Local-First</li><li>Floating Window</li>
+          </ul>
+        </div>
+      </aside>
+
+      <article class="detail-body">
+
+        <!-- 01 OVERVIEW -->
+        <section class="d-sec" id="overview">
+          <div class="d-sec-head"><span class="d-num">01</span><h2>OVER<span class="outline">VIEW</span></h2></div>
+          <p class="d-lead">CoolQuick 是一个本地优先的桌面剪贴板管理工具：自动感知复制内容、识别内容类型，并通过悬浮窗让保存与复用尽量不打断当前工作。</p>
+          <p class="d-p">
+            它是一个独立完成的小型桌面产品，而不是 Agent 基础设施：<strong>监听剪贴板 → 识别分类 → 提示保存 → 悬浮窗抽屉浏览 → 单击复制</strong>。
+            所有数据存在本机 SQLite 数据库中，可选开启 AES-256-GCM 加密；逻辑上不依赖云端服务。
+          </p>
+          <p class="d-p">
+            当前版本 <code class="inline">v0.1.0</code>，仓库位于 <code class="inline">easy12138s/cool-quick</code>。
+          </p>
+        </section>
+
+        <!-- 02 PROBLEM -->
+        <section class="d-sec" id="problem">
+          <div class="d-sec-head"><span class="d-num">02</span><h2>PROB<span class="outline">LEM</span></h2></div>
+          <p class="d-lead">日常复制粘贴的内容很容易丢失：复制下一个东西，上一个就没了；临时记下的手机号、邮箱、网址、代码片段、密码散落在聊天窗口或临时文档里。</p>
+          <ul class="d-list">
+            <li><strong>历史不可回溯</strong> —— 系统剪贴板通常只保留最后一条，忘记粘贴就找不回来。</li>
+            <li><strong>内容没有分类</strong> —— 手机号、邮箱、链接、代码、密码混在一起，需要时只能翻列表。</li>
+            <li><strong>敏感数据不适合上云</strong> —— 剪贴板里可能包含密码或内部信息，本地存储与加密比云同步更合适。</li>
+            <li><strong>记录动作太重</strong> —— 打开笔记应用、新建文档、粘贴、保存，会打断正在做的事。</li>
+          </ul>
+        </section>
+
+        <!-- 03 SOLUTION -->
+        <section class="d-sec" id="solution">
+          <div class="d-sec-head"><span class="d-num">03</span><h2>SOLU<span class="outline">TION</span></h2></div>
+          <p class="d-lead">CoolQuick 把这些需求收敛成一个小而完整的桌面工具：自动识别、轻量保存、快速回取、本地存储。</p>
+          <div class="cap-grid">
+            <div class="cap-card">
+              <span class="cap-idx">CAPABILITY / 01</span>
+              <h3>剪贴板监听与自动分类</h3>
+              <p>Rust 后端检测剪贴板变化，并按规则识别手机号、邮箱、网址、代码、密码等类型，弹窗提示保存。</p>
+            </div>
+            <div class="cap-card">
+              <span class="cap-idx">CAPABILITY / 02</span>
+              <h3>悬浮窗与快速访问</h3>
+              <p>可拖动的悬浮按钮，悬停展开笔记抽屉，滚轮浏览历史，单击即可复制回剪贴板。</p>
+            </div>
+            <div class="cap-card">
+              <span class="cap-idx">CAPABILITY / 03</span>
+              <h3>本地 SQLite + 可选加密</h3>
+              <p>数据保存在本机 SQLite；可选 AES-256-GCM 加密服务保护内容，并按日期自动归档旧笔记。</p>
+            </div>
+            <div class="cap-card">
+              <span class="cap-idx">CAPABILITY / 04</span>
+              <h3>导出与统计</h3>
+              <p>支持 JSON / TXT / PDF 导出，Dashboard 用 Recharts 展示笔记数据趋势；支持浅色 / 深色 / 跟随系统主题。</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 04 ARCHITECTURE -->
+        <section class="d-sec" id="architecture">
+          <div class="d-sec-head"><span class="d-num">04</span><h2>ARCHI<span class="outline">TECTURE</span></h2></div>
+          <p class="d-p">
+            CoolQuick 是 <strong>Tauri v1 桌面应用</strong>：Rust 负责系统能力、剪贴板监听、存储与导出，React 前端负责悬浮窗、抽屉与设置界面。
+          </p>
+
+          <div class="arch-map" role="img" aria-label="CoolQuick 架构示意">
+            <div class="arch-row">
+              <span class="arch-row-label">FRONTEND</span>
+              <div class="arch-nodes">
+                <div class="arch-node hot"><b>React 18 + TypeScript</b><span>Vite 5 · Tailwind · Zustand</span></div>
+                <div class="arch-node"><b>悬浮窗 / 抽屉 / 弹窗</b><span>Tiptap · 主题切换</span></div>
+                <div class="arch-node"><b>Dashboard</b><span>Recharts 数据趋势</span></div>
+              </div>
+            </div>
+            <div class="arch-arrow">↓ Tauri invoke / events</div>
+            <div class="arch-row">
+              <span class="arch-row-label">TAURI CORE (RUST)</span>
+              <div class="arch-nodes">
+                <div class="arch-node hot"><b>剪贴板监听与分类</b><span>detector.rs · 手机号 / 邮箱 / 网址 / 代码 / 密码</span></div>
+                <div class="arch-node"><b>命令层</b><span>导出 JSON / TXT / PDF · 笔记操作</span></div>
+                <div class="arch-node"><b>自动归档</b><span>按日期归档旧笔记</span></div>
+                <div class="arch-node"><b>加密服务</b><span>AES-256-GCM</span></div>
+              </div>
+            </div>
+            <div class="arch-arrow">↓ 本地持久化</div>
+            <div class="arch-row">
+              <span class="arch-row-label">STORAGE &amp; OS</span>
+              <div class="arch-nodes">
+                <div class="arch-node hot"><b>SQLite（rusqlite）</b><span>data.db 本地文件</span></div>
+                <div class="arch-node"><b>托盘 / 全局快捷键</b><span>窗口与快捷操作</span></div>
+                <div class="arch-node"><b>Windows 安装包</b><span>MSI / NSIS · 中文安装界面</span></div>
+              </div>
+            </div>
+          </div>
+          <p class="arch-caption">SRC-TAURI + SRC — Rust 侧负责系统与存储，前端负责交互；数据库优先写入安装目录，不可写时回退到用户数据目录</p>
+        </section>
+
+        <!-- 05 ENGINEERING -->
+        <section class="d-sec" id="engineering">
+          <div class="d-sec-head"><span class="d-num">05</span><h2>ENGI<span class="outline">NEERING</span></h2></div>
+          <p class="d-p">作为一个小型桌面工具，CoolQuick 的工程重点在于本地优先、轻量交互与数据可控。</p>
+
+          <div class="hl-block">
+            <div class="hl-head">
+              <span class="hl-num">H / 01</span>
+              <h3 class="hl-title">Rust 侧剪贴板监听与内容分类</h3>
+            </div>
+            <div class="hl-row"><span class="hl-k">Problem</span><p>剪贴板内容变化频繁，检测与分类如果放在前端会受窗口生命周期影响；内容类型也需要在本地快速判定。</p></div>
+            <div class="hl-row"><span class="hl-k">Decision</span><p>在 Tauri Rust 后端监听剪贴板变化并做规则识别，只把需要提示的结果发给前端。</p></div>
+            <div class="hl-row"><span class="hl-k">Implementation</span><p><code class="inline">src-tauri/src/detector.rs</code> 按规则识别手机号、邮箱、网址、代码、密码等类型；剪贴板事件触发弹窗提示保存。</p></div>
+            <div class="hl-row"><span class="hl-k">Trade-offs</span><p>基于规则的类型识别存在误判边界；换来本地、快速、无网络依赖。</p></div>
+            <div class="hl-row result"><span class="hl-k">Result</span><p>复制内容后自动检测并提示，分类结果可用于笔记标记与后续筛选。</p></div>
+          </div>
+
+          <div class="hl-block">
+            <div class="hl-head">
+              <span class="hl-num">H / 02</span>
+              <h3 class="hl-title">本地 SQLite 存储与可选 AES-256-GCM 加密</h3>
+            </div>
+            <div class="hl-row"><span class="hl-k">Problem</span><p>剪贴板里可能包含密码和内部信息，直接明文写入本地文件有泄露风险；同时数据库位置需要兼容安装目录不可写的情况。</p></div>
+            <div class="hl-row"><span class="hl-k">Decision</span><p>使用本地 SQLite 文件作为唯一数据源，提供可选的 AES-256-GCM 加密服务；数据库路径在不可写时回退到用户目录。</p></div>
+            <div class="hl-row"><span class="hl-k">Implementation</span><p><code class="inline">src-tauri/src/database.rs</code> 通过 rusqlite 管理本地数据库，Windows 默认优先写入安装目录，失败则回退到 <code class="inline">%APPDATA%\CoolQuick\data.db</code>；<code class="inline">services/encryption.rs</code> 提供加密服务。</p></div>
+            <div class="hl-row"><span class="hl-k">Trade-offs</span><p>加密开启后密钥管理与恢复需要用户自行负责；换来敏感内容不以明文落盘。</p></div>
+            <div class="hl-row result"><span class="hl-k">Result</span><p>数据默认只在本机；用户可选择是否开启加密，且不需要部署任何后端服务。</p></div>
+          </div>
+
+          <div class="hl-block">
+            <div class="hl-head">
+              <span class="hl-num">H / 03</span>
+              <h3 class="hl-title">多格式导出与自动归档</h3>
+            </div>
+            <div class="hl-row"><span class="hl-k">Problem</span><p>长期使用后笔记会积累；需要能导出备份，也需要让旧笔记自动归档，避免列表无限变长。</p></div>
+            <div class="hl-row"><span class="hl-k">Decision</span><p>在 Rust 命令层实现 JSON / TXT / PDF 导出，并用后台任务按日期归档旧笔记。</p></div>
+            <div class="hl-row"><span class="hl-k">Implementation</span><p><code class="inline">src-tauri/src/commands/export.rs</code> 提供导出命令；应用内包含按日期自动归档旧笔记的任务。</p></div>
+            <div class="hl-row"><span class="hl-k">Trade-offs</span><p>导出格式与归档规则相对固定，需要用户按需调整；换来不依赖云服务的本地备份路径。</p></div>
+            <div class="hl-row result"><span class="hl-k">Result</span><p>笔记可以导出为 JSON / TXT / PDF，旧笔记按日期归档。</p></div>
+          </div>
+        </section>
+
+        <!-- 06 WORKFLOW -->
+        <section class="d-sec" id="workflow">
+          <div class="d-sec-head"><span class="d-num">06</span><h2>WORK<span class="outline">FLOW</span></h2></div>
+          <p class="d-p">日常使用流程尽量保持短：复制 → 提示 → 保存 → 悬浮窗回取。</p>
+          <ol class="step-list">
+            <li><span class="step-n">01</span><div><b>复制内容</b><span class="d">Rust 侧监听剪贴板变化，识别手机号 / 邮箱 / 网址 / 代码 / 密码等类型。</span></div></li>
+            <li><span class="step-n">02</span><div><b>点击保存</b><span class="d">弹窗提示后保存内容，写入本地 SQLite 笔记库。</span></div></li>
+            <li><span class="step-n">03</span><div><b>悬浮窗回取</b><span class="d">鼠标悬停悬浮窗展开抽屉，滚轮浏览历史，单击复制回剪贴板。</span></div></li>
+            <li><span class="step-n">04</span><div><b>归档与导出</b><span class="d">旧笔记按日期自动归档，需要时导出为 JSON / TXT / PDF。</span></div></li>
+          </ol>
+        </section>
+
+        <!-- 07 SCREENSHOTS -->
+        <section class="d-sec" id="screenshots">
+          <div class="d-sec-head"><span class="d-num">07</span><h2>SCREEN<span class="outline">SHOTS</span></h2></div>
+          <p class="d-p">
+            仓库当前没有附带产品截图，本页面也不使用伪造界面或示意图冒充截图。
+            如果你想查看实际界面与交互，可以直接从源码构建并在本地运行：<code class="inline">npm install</code> 后执行 <code class="inline">npm run tauri-dev</code>。
+          </p>
+          <div class="d-callout">
+            <span class="mono">NO SCREENSHOTS</span>
+            未提供截图：仓库 README 与源码中没有可引用的真实界面截图。本页面仅记录已核对的实现能力。
+          </div>
+        </section>
+
+        <!-- 08 VALIDATION -->
+        <section class="d-sec" id="validation">
+          <div class="d-sec-head"><span class="d-num">08</span><h2>VALI<span class="outline">DATION</span></h2></div>
+          <p class="d-lead">以下内容来自对仓库 README、package.json 与 Rust 源码的核对；不代表所有功能都经过完整测试。</p>
+          <ul class="d-list">
+            <li><strong>技术栈核对</strong> —— Tauri v1、React 18、TypeScript 5、Vite 5、Tailwind、Zustand、Tiptap、Recharts 与 rusqlite 均来自 <code class="inline">package.json</code>、<code class="inline">src-tauri/Cargo.toml</code> 与源码导入。</li>
+            <li><strong>能力核对</strong> —— 剪贴板监听与分类在 <code class="inline">detector.rs</code>，加密服务在 <code class="inline">services/encryption.rs</code>，JSON / TXT / PDF 导出命令在 <code class="inline">commands/export.rs</code>，SQLite 存储与归档任务在 <code class="inline">database.rs</code> 及启动流程中。</li>
+            <li><strong>测试现状</strong> —— 仓库包含 1 个 Vitest 前端测试；本次网站更新未重新构建或运行应用。</li>
+          </ul>
+          <div class="d-callout">
+            <span class="mono">CURRENT LIMITS</span>
+            README 提到「自定义正则表达式识别规则」：仓库里已有规则编辑界面与数据库表，但 Rust 监听器目前仍按内置规则分类，尚未读取自定义规则——此项只能视为<strong>部分完成 / 未接入</strong>。
+            Windows 安装包为当前主要发布形态，macOS / Linux 只有开发构建说明；项目无真实截图与端到端自动化测试。
+          </div>
+        </section>
+
+        <!-- 09 OPEN SOURCE -->
+        <section class="d-sec" id="open-source">
+          <div class="d-sec-head"><span class="d-num">09</span><h2>OPEN <span class="outline">SOURCE</span></h2></div>
+          <p class="d-p">仓库使用 MIT 协议开源，需要 Node.js ≥ 18 与 Rust ≥ 1.70。</p>
+          <div class="code-label"><span>TERMINAL</span><span>REPO ROOT</span></div>
+          <pre class="code-block"><span class="g">git clone</span> https://github.com/easy12138s/cool-quick.git
+<span class="g">cd</span> cool-quick
+<span class="g">npm install</span>
+<span class="g">npm run</span> tauri-dev</pre>
+          <p class="d-p">
+            Windows 上可用 <code class="inline">npm run build:win</code> 生成 MSI / NSIS 安装包，安装与卸载界面已配置为中文。
+            数据库位置：Windows 优先安装目录下的 <code class="inline">data.db</code>，不可写时回退到 <code class="inline">%APPDATA%\CoolQuick\data.db</code>；
+            macOS 位于 <code class="inline">~/Library/Application Support/CoolQuick/data.db</code>；Linux 位于 <code class="inline">~/.config/CoolQuick/data.db</code>。
+          </p>
+          <div class="d-callout">
+            <span class="mono">REPOSITORY &amp; LICENSE</span>
+            <a href="https://github.com/easy12138s/cool-quick" target="_blank" rel="noopener">github.com/easy12138s/cool-quick ↗</a> · MIT · v0.1.0
+          </div>
+        </section>
+
+      </article>
+    </div>
+
+    <a class="next-project" href="/projects/cool-agent/">
+      <div class="next-inner">
+        <div>
+          <span class="next-kicker">NEXT PROJECT — 04 / 05 · EXPERIMENT</span>
+          <span class="next-name">COOL-AGENT</span>
+        </div>
+        <span class="next-arrow" aria-hidden="true">→</span>
+      </div>
+    </a>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-big" aria-hidden="true">LET'S BUILD.</div>
+    <div class="footer-meta mono">
+      <span>© 2026 EASY12138S</span>
+      <span>BUILT WITH CURIOSITY. ENGINEERED WITH PURPOSE.</span>
+      <span class="footer-links">
+        <a href="https://github.com/easy12138s" target="_blank" rel="noopener">GITHUB ↗</a>
+        <a href="mailto:easy2022163@163.com">EMAIL ↗</a>
+        <a href="#top">TOP ↑</a>
+      </span>
+    </div>
+  </footer>
+
+  <script src="/js/main.js"></script>
+</body>
+</html>

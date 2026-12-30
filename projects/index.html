@@ -3,29 +3,29 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Projects — Easy · AI Agent Engineer</title>
-  <meta name="description" content="Easy 的开源项目：ReqRadar 项目认知与变更影响分析平台、MemLake 面向 AI Agent 的共享知识基础设施、cool-agent 个人文件与文本处理 Agent、cool-poetry 小诗仙 AI 古诗学习陪伴应用。">
+  <title>Projects — Easy · Python Backend Engineer</title>
+  <meta name="description" content="Easy 的开源项目：核心项目 ReqRadar 项目认知与变更影响分析平台、MemLake 面向研发团队的共享知识基础设施；独立工具 CoolQuick 剪贴板管理工具；探索项目 cool-agent、cool-poetry。">
   <meta name="author" content="Easy (easy12138s)">
   <meta name="theme-color" content="#0a0a0b">
   <link rel="canonical" href="https://easy12138s.github.io/projects/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="easy12138s">
   <meta property="og:locale" content="zh_CN">
-  <meta property="og:title" content="Projects — Easy · AI Agent Engineer">
-  <meta property="og:description" content="ReqRadar、MemLake、cool-agent、cool-poetry — AI Agent Engineering 与 Knowledge Engineering 的开源实践。">
+  <meta property="og:title" content="Projects — Easy · Python Backend Engineer">
+  <meta property="og:description" content="ReqRadar、MemLake、CoolQuick、cool-agent、cool-poetry — Python 后端工程与 AI Agent Engineering 的开源实践。">
   <meta property="og:url" content="https://easy12138s.github.io/projects/">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Projects — Easy · AI Agent Engineer">
-  <meta name="twitter:description" content="ReqRadar、MemLake、cool-agent、cool-poetry — AI Agent Engineering 与 Knowledge Engineering 的开源实践。">
+  <meta name="twitter:title" content="Projects — Easy · Python Backend Engineer">
+  <meta name="twitter:description" content="ReqRadar、MemLake、CoolQuick、cool-agent、cool-poetry — Python 后端工程与 AI Agent Engineering 的开源实践。">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/css/style.css">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
-    "name": "Projects — Easy · AI Agent Engineer",
+    "name": "Projects — Easy · Python Backend Engineer",
     "url": "https://easy12138s.github.io/projects/",
-    "author": {"@type": "Person", "name": "Easy", "url": "https://easy12138s.github.io/"}
+    "author": {"@type": "Person", "name": "Easy", "jobTitle": "Python Backend Engineer · AI Agent Engineering", "url": "https://easy12138s.github.io/"}
   }
   </script>
 </head>
@@ -41,7 +41,7 @@
     <nav class="nav" aria-label="主导航">
       <a href="/">HOME</a>
       <a class="is-active" href="/projects/" aria-current="page">PROJECTS</a>
-      <a href="/#engineering">ENGINEERING</a>
+      <a href="/engineering/">ENGINEERING</a>
       <a href="/about/">ABOUT</a>
     </nav>
     <a class="topbar-gh" href="https://github.com/easy12138s" target="_blank" rel="noopener">GITHUB ↗</a>
@@ -54,19 +54,21 @@
       </nav>
       <h1 class="page-title">SELECTED <span class="outline">WORK</span></h1>
       <p class="page-lead">
-        两个核心项目，一条主线：<strong>帮助 AI 理解项目、积累记忆，并真正参与工程实践</strong>。
-        ReqRadar 关注项目认知与变更影响分析，MemLake 关注 Agent 的共享知识基础设施；
-        cool-agent 与 cool-poetry 则是对 Agent 能力边界的个人探索。所有项目都来自真实问题，都可以单独运行。
+        项目按定位分为三层：<strong>Core Projects</strong> 关注项目认知与共享知识基础设施，
+        <strong>Independent Tools</strong> 是独立完成的产品工具，<strong>Experiments</strong> 则是对 Agent 能力边界的个人探索。
+        所有项目都来自真实问题，都可以单独运行。
       </p>
       <div class="page-meta">
-        <span>CORE PROJECTS <b>04</b></span>
-        <span>STARS <b>24</b></span>
-        <span>YEARS <b>2025 — 2026</b></span>
-        <span>FOCUS <b>AGENT ENGINEERING · KNOWLEDGE SYSTEMS</b></span>
+        <span>FOCUS <b>PYTHON BACKEND · AI AGENT ENGINEERING · KNOWLEDGE ENGINEERING</b></span>
       </div>
     </header>
 
-    <section class="work-list" aria-label="核心开源项目">
+    <section class="work-list" aria-label="核心项目">
+      <div class="sub-head">
+        <span class="sub-idx">(01)</span>
+        <h2 class="sub-title">CORE <span class="outline">PROJECTS</span></h2>
+        <span class="sub-note">PROJECT COGNITION · SHARED KNOWLEDGE INFRASTRUCTURE</span>
+      </div>
 
       <!-- 01 ReqRadar -->
       <article class="work-row" data-reveal>
@@ -74,7 +76,7 @@
           <div class="work-num">01</div>
           <div class="work-main">
             <div class="work-badge-row mono">
-              <span class="proj-badge">FEATURED / PROJECT COGNITION</span>
+              <span class="proj-badge">CORE / PROJECT COGNITION</span>
             </div>
             <h2 class="work-name"><a href="/projects/reqradar/">ReqRadar</a></h2>
             <p class="work-tag">在修改项目之前，先理解你的项目。</p>
@@ -85,10 +87,10 @@
           </div>
           <div class="work-side">
             <ul class="spec-tags mono">
-              <li>Project Cognition</li><li>Change Impact Analysis</li><li>Evidence-Based Analysis</li><li>Knowledge Graph</li><li>MCP</li><li>PostgreSQL 17 · pgvector · Apache AGE</li><li>React 19</li>
+              <li>Project Cognition</li><li>Change Impact Analysis</li><li>Evidence-Based Analysis</li><li>Runtime Wiki</li><li>Knowledge Graph</li><li>MCP</li><li>PostgreSQL 17 · pgvector · Apache AGE</li><li>React 19</li>
             </ul>
             <div class="work-meta">
-              <span>PYTHON</span><span>★ 10</span><span>2026</span><span>v2.0.0-alpha</span>
+              <span>PYTHON</span><span>v2.0.0-alpha</span><span>MIT</span><span>WEB + MCP</span>
             </div>
             <div class="work-actions">
               <a class="btn btn-sm" href="/projects/reqradar/">READ CASE STUDY <span>→</span></a>
@@ -104,10 +106,10 @@
           <div class="work-num">02</div>
           <div class="work-main">
             <div class="work-badge-row mono">
-              <span class="proj-badge">SHARED KNOWLEDGE INFRASTRUCTURE</span>
+              <span class="proj-badge">CORE / SHARED KNOWLEDGE INFRASTRUCTURE</span>
             </div>
             <h2 class="work-name"><a href="/projects/memlake/">MemLake</a></h2>
-            <p class="work-tag">面向 AI Agent 的共享知识基础设施。</p>
+            <p class="work-tag">面向研发团队的共享知识基础设施。</p>
             <p class="work-desc">
               不同角色、不同工具里的 AI Agent 通过同一份 MCP 服务读写结构化知识，产出自动沉淀、互相可见。
               关系、向量与图共处一个 PostgreSQL 实例，三个容器即可运行——分布式地建，集中式地用。
@@ -115,10 +117,10 @@
           </div>
           <div class="work-side">
             <ul class="spec-tags mono">
-              <li>Shared Agent Memory</li><li>Knowledge Graph</li><li>Semantic Search</li><li>RRF + Rerank</li><li>MCP</li><li>PostgreSQL 17 · pgvector · Apache AGE</li>
+              <li>Shared Agent Memory</li><li>Knowledge Graph</li><li>Hybrid Retrieval</li><li>RRF + Rerank</li><li>Knowledge Governance</li><li>MCP</li><li>PostgreSQL 17 · pgvector · Apache AGE</li>
             </ul>
             <div class="work-meta">
-              <span>PYTHON</span><span>★ 6</span><span>2026</span><span>v1.0.0</span>
+              <span>PYTHON</span><span>v1.0.0</span><span>MIT</span><span>3 CONTAINERS</span>
             </div>
             <div class="work-actions">
               <a class="btn btn-sm" href="/projects/memlake/">READ CASE STUDY <span>→</span></a>
@@ -129,16 +131,46 @@
       </article>
     </section>
 
-    <!-- Other projects -->
-    <section class="more-repos" aria-label="其他开源项目">
+    <!-- Independent Tools -->
+    <section class="more-repos" aria-label="独立工具">
       <div class="sub-head">
         <span class="sub-idx">(02)</span>
-        <h2 class="sub-title">OTHER <span class="outline">PROJECTS</span></h2>
-        <span class="sub-note">PERSONAL AGENT · AI COMPANION</span>
+        <h2 class="sub-title">INDEPENDENT <span class="outline">TOOLS</span></h2>
+        <span class="sub-note">DESKTOP PRODUCT · LOCAL-FIRST</span>
       </div>
       <div class="mini-projects">
         <div class="mini-row" data-reveal>
           <span class="work-num">03</span>
+          <div class="mini-main">
+            <h3><a href="/projects/cool-quick/">CoolQuick</a></h3>
+            <p>智能、快速的剪贴板管理工具：自动识别并分类复制内容（手机号、邮箱、网址、代码、密码等），本地 SQLite 存储，支持悬浮窗、自动归档、数据导出与可选 AES-256 加密。</p>
+          </div>
+          <div class="mini-side">
+            <ul class="spec-tags mono">
+              <li>Tauri v1</li><li>Rust</li><li>React 18</li><li>TypeScript</li><li>SQLite</li><li>Windows MSI / NSIS</li>
+            </ul>
+            <div class="work-meta">
+              <span>INDEPENDENT TOOL</span><span>v0.1.0</span><span>MIT</span>
+            </div>
+          </div>
+          <div class="mini-actions">
+            <a class="btn btn-sm" href="/projects/cool-quick/">CASE STUDY <span>→</span></a>
+            <a class="btn btn-ghost btn-sm" href="https://github.com/easy12138s/cool-quick" target="_blank" rel="noopener">GITHUB <span>↗</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experiments -->
+    <section class="more-repos" aria-label="探索项目">
+      <div class="sub-head">
+        <span class="sub-idx">(03)</span>
+        <h2 class="sub-title">EXPERI<span class="outline">MENTS</span></h2>
+        <span class="sub-note">PERSONAL AGENT · AI COMPANION</span>
+      </div>
+      <div class="mini-projects">
+        <div class="mini-row" data-reveal>
+          <span class="work-num">04</span>
           <div class="mini-main">
             <h3><a href="/projects/cool-agent/">cool-agent</a></h3>
             <p>专注个人文件管理与文本处理的智能助手。底层是一套多模型适配、带记忆、MCP 工具与工具审批的分层 Agent 框架。</p>
@@ -148,7 +180,7 @@
               <li>Python 3.10–3.12</li><li>FastAPI</li><li>ReAct / Plan-and-Execute</li><li>MCP</li><li>PyQt / Tauri</li>
             </ul>
             <div class="work-meta">
-              <span>PERSONAL AGENT</span><span>★ 7</span><span>2026</span>
+              <span>EXPERIMENT</span><span>v0.1.0</span><span>MIT</span>
             </div>
           </div>
           <div class="mini-actions">
@@ -157,17 +189,17 @@
           </div>
         </div>
         <div class="mini-row" data-reveal>
-          <span class="work-num">04</span>
+          <span class="work-num">05</span>
           <div class="mini-main">
             <h3><a href="/projects/cool-poetry/">cool-poetry</a></h3>
-            <p>小诗仙 — 面向 6–12 岁孩子的 AI 古诗学习陪伴应用。带技能路由、SSE 流式对话、诗词游戏与个性化学习画像，目前正在重构中。</p>
+            <p>小诗仙 — 面向 6–12 岁孩子的 AI 古诗学习陪伴应用。当前 master 正在重构，旧实现归档在 history_1 分支，旧版功能不代表当前状态。</p>
           </div>
           <div class="mini-side">
             <ul class="spec-tags mono">
-              <li>Python 3.12</li><li>FastAPI</li><li>SQLAlchemy 2 (async)</li><li>MySQL</li><li>通义千问</li>
+              <li>Python</li><li>FastAPI</li><li>SSE</li><li>通义千问</li><li>history_1 归档</li>
             </ul>
             <div class="work-meta">
-              <span>AI COMPANION</span><span>★ 1</span><span>2026</span><span>REFACTORING</span>
+              <span>EXPERIMENT</span><span>REFACTORING</span>
             </div>
           </div>
           <div class="mini-actions">
@@ -178,24 +210,11 @@
       </div>
     </section>
 
-    <section class="more-repos tight" aria-label="更多仓库">
-      <div class="sub-head">
-        <span class="sub-idx">(03)</span>
-        <h2 class="sub-title">OTHER <span class="outline">REPOS</span></h2>
-        <span class="sub-note">TEMPLATES · PLUGINS · EXPERIMENTS</span>
+    <div class="projects-more" data-reveal>
+      <div class="proj-actions">
+        <a class="btn btn-ghost" href="https://github.com/easy12138s?tab=repositories" target="_blank" rel="noopener">ALL REPOSITORIES ON GITHUB <span>↗</span></a>
       </div>
-      <p class="repos-lead">
-        核心项目之外，GitHub 上还有一些模板、插件与实验性仓库，持续更新中。
-      </p>
-      <div class="repo-chips">
-        <a href="https://github.com/easy12138s/dsh-memlake-panel" target="_blank" rel="noopener">dsh-memlake-panel <small>MEMLAKE PLUGIN</small> ↗</a>
-        <a href="https://github.com/easy12138s/DRF_app_template" target="_blank" rel="noopener">DRF_app_template <small>TEMPLATE</small> ↗</a>
-        <a href="https://github.com/easy12138s/desktop_application_template" target="_blank" rel="noopener">desktop_application_template <small>TEMPLATE</small> ↗</a>
-        <a href="https://github.com/easy12138s/cool-box" target="_blank" rel="noopener">cool-box <small>EXPERIMENT</small> ↗</a>
-        <a href="https://github.com/easy12138s/easy12138s" target="_blank" rel="noopener">easy12138s <small>PROFILE README</small> ↗</a>
-        <a href="https://github.com/easy12138s?tab=repositories" target="_blank" rel="noopener">ALL REPOSITORIES <small>GITHUB</small> ↗</a>
-      </div>
-    </section>
+    </div>
   </main>
 
   <footer class="footer">

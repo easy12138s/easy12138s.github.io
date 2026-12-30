@@ -12,13 +12,13 @@
   <meta property="og:site_name" content="easy12138s">
   <meta property="og:locale" content="zh_CN">
   <meta property="og:title" content="ReqRadar — Project Cognition & Change Impact Analysis">
-  <meta property="og:description" content="在修改项目之前，先理解你的项目。项目认知、知识组织、变更影响分析、风险评估与 MCP Agent 集成。">
+  <meta property="og:description" content="在修改项目之前，先理解你的项目。项目认知、变更影响分析、证据链、Runtime Wiki 与 MCP Agent 集成。">
   <meta property="og:url" content="https://easy12138s.github.io/projects/reqradar/">
-  <meta property="og:image" content="https://easy12138s.github.io/assets/shots/reqradar-analysis.png">
+  <meta property="og:image" content="https://easy12138s.github.io/assets/shots/reqradar-cognition.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="ReqRadar — Project Cognition & Change Impact Analysis">
   <meta name="twitter:description" content="在修改项目之前，先理解你的项目。">
-  <meta name="twitter:image" content="https://easy12138s.github.io/assets/shots/reqradar-analysis.png">
+  <meta name="twitter:image" content="https://easy12138s.github.io/assets/shots/reqradar-cognition.png">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/css/style.css">
   <script type="application/ld+json">
@@ -47,7 +47,7 @@
     <nav class="nav" aria-label="主导航">
       <a href="/">HOME</a>
       <a class="is-active" href="/projects/" aria-current="true">PROJECTS</a>
-      <a href="/#engineering">ENGINEERING</a>
+      <a href="/engineering/">ENGINEERING</a>
       <a href="/about/">ABOUT</a>
     </nav>
     <a class="topbar-gh" href="https://github.com/easy12138s" target="_blank" rel="noopener">GITHUB ↗</a>
@@ -60,8 +60,8 @@
       </nav>
 
       <div class="detail-kicker">
-        <span class="proj-badge">01 / FEATURED PROJECT</span>
-        <span>PYTHON</span><span>2026</span><span>★ 10</span><span>MIT</span><span>v2.0.0-alpha</span>
+        <span class="proj-badge">01 / CORE PROJECT</span>
+        <span>PYTHON</span><span>MIT</span><span>v2.0.0-alpha</span><span>WEB + MCP</span>
       </div>
 
       <h1 class="detail-title">REQRADAR<i class="dot">.</i></h1>
@@ -90,11 +90,13 @@
           <nav class="toc">
             <a href="#overview"><span>01</span> Overview</a>
             <a href="#problem"><span>02</span> Problem</a>
-            <a href="#architecture"><span>03</span> Architecture</a>
-            <a href="#highlights"><span>04</span> Engineering Highlights</a>
-            <a href="#screenshots"><span>05</span> Product Screenshots</a>
-            <a href="#stack"><span>06</span> Technology Stack</a>
-            <a href="#open-source"><span>07</span> Open Source</a>
+            <a href="#solution"><span>03</span> Solution</a>
+            <a href="#architecture"><span>04</span> Architecture</a>
+            <a href="#engineering"><span>05</span> Engineering</a>
+            <a href="#workflow"><span>06</span> Workflow</a>
+            <a href="#screenshots"><span>07</span> Screenshots / Demo</a>
+            <a href="#validation"><span>08</span> Validation</a>
+            <a href="#open-source"><span>09</span> Open Source</a>
           </nav>
         </div>
         <div class="side-block">
@@ -102,14 +104,14 @@
           <dl class="meta-list">
             <div><dt>TYPE</dt><dd>项目认知与变更影响分析平台</dd></div>
             <div><dt>STATUS</dt><dd>v2.0.0-alpha · MIT</dd></div>
-            <div><dt>STACK</dt><dd>Python 3.12 · FastAPI · PostgreSQL 17</dd></div>
+            <div><dt>STACK</dt><dd>Python 3.12 · FastAPI · PostgreSQL 17 · React 19</dd></div>
             <div><dt>REPO</dt><dd><a href="https://github.com/easy12138s/ReqRadar" target="_blank" rel="noopener">easy12138s/ReqRadar ↗</a></dd></div>
           </dl>
         </div>
         <div class="side-block">
           <span class="side-key">KEYWORDS</span>
           <ul class="chips mono">
-            <li>Project Cognition</li><li>Change Impact Analysis</li><li>Knowledge Graph</li><li>Evidence-Based Analysis</li><li>MCP</li><li>pgvector</li><li>Apache AGE</li>
+            <li>Project Cognition</li><li>Change Impact Analysis</li><li>Knowledge Graph</li><li>Evidence-Based Analysis</li><li>Runtime Wiki</li><li>MCP</li><li>pgvector</li><li>Apache AGE</li>
           </ul>
         </div>
       </aside>
@@ -152,15 +154,43 @@
             <strong>为什么这样设计？这个改动会影响哪些业务规则？依据在哪里？哪些是事实，哪些只是推断？</strong>
             需求、代码、决策与历史如果不能在同一个认知模型里关联起来，AI 拿到的上下文仍然是碎的，人看到的结论也难以复核。
           </p>
-          <p class="d-p">
-            ReqRadar 的出发点，是把这些信息组织成一套<strong>持续演进、可追溯的项目认知体系</strong>，
-            让开发者和 AI Agent 在动手改代码之前，先看清影响、依据与风险。
-          </p>
         </section>
 
-        <!-- 03 ARCHITECTURE -->
+        <!-- 03 SOLUTION -->
+        <section class="d-sec" id="solution">
+          <div class="d-sec-head"><span class="d-num">03</span><h2>SOLU<span class="outline">TION</span></h2></div>
+          <p class="d-lead">以 Project Cognition Engine 为底层核心，围绕四类能力组织产品：项目理解、变更影响分析、上下文服务与认知演进。</p>
+          <div class="cap-grid">
+            <div class="cap-card">
+              <span class="cap-idx">CORE / 01</span>
+              <h3>项目认知（Project Cognition）</h3>
+              <p>从需求、文档、代码、Git 与业务资料中提取并组织项目知识：业务领域、需求与规则、架构与技术决策、模块与代码结构、依赖关系、风险与历史经验，形成七维项目画像与可追溯的知识资产。</p>
+            </div>
+            <div class="cap-card">
+              <span class="cap-idx">CORE / 02</span>
+              <h3>变更影响分析（Change Impact Analysis）</h3>
+              <p>在实施变更之前，结合需求上下文与项目认知，识别受影响的模块、代码与业务规则，评估风险、依赖与潜在冲突，并给出带证据来源的分析结论与验证建议。</p>
+            </div>
+            <div class="cap-card">
+              <span class="cap-idx">CORE / 03</span>
+              <h3>可追溯分析运行时（Runtime）</h3>
+              <p>把一次分析建模为有状态的 CognitiveSession：证据链、七维评估、事件流、检查点与 Runtime Wiki 工作记忆共同支撑可回放、可恢复、可复核的分析过程。</p>
+            </div>
+            <div class="cap-card">
+              <span class="cap-idx">CORE / 04</span>
+              <h3>上下文服务与知识治理（MCP + Governance）</h3>
+              <p>通过 MCP 把项目认知与变更分析交给 AI Agent；知识写入走候选、冲突检测与审批，区分事实、推断与人工确认，并保留变更审计与认知演进记录。</p>
+            </div>
+          </div>
+          <div class="d-callout">
+            <span class="mono">BOUNDARY</span>
+            ReqRadar 不是普通 RAG 工具、代码搜索器或单纯的 MCP Server。它解决的核心工程问题是：<strong>在修改代码之前，让 Agent 获得足够准确、完整、可追溯的项目上下文。</strong>
+          </div>
+        </section>
+
+        <!-- 04 ARCHITECTURE -->
         <section class="d-sec" id="architecture">
-          <div class="d-sec-head"><span class="d-num">03</span><h2>ARCHI<span class="outline">TECTURE</span></h2></div>
+          <div class="d-sec-head"><span class="d-num">04</span><h2>ARCHI<span class="outline">TECTURE</span></h2></div>
           <p class="d-p">
             ReqRadar 采用 <strong>Docker Compose 编排的多服务架构</strong>：每个服务只负责一类职责，
             由前端 Nginx 统一代理 <code class="inline">/api/v2</code> 与 WebSocket；数据层不引入额外的向量库或图数据库，
@@ -191,10 +221,10 @@
                 <div class="arch-node"><b>auth-service</b><span>认证鉴权</span></div>
                 <div class="arch-node"><b>cognitive-rt</b><span>认知运行时 / 推理与检查点</span></div>
                 <div class="arch-node"><b>ingestion-service</b><span>文档解析 · markitdown · tree-sitter</span></div>
-                <div class="arch-node"><b>knowledge-service</b><span>知识治理</span></div>
-                <div class="arch-node"><b>index-service</b><span>检索与索引</span></div>
+                <div class="arch-node hot"><b>knowledge-service</b><span>知识存储 · 图谱 · 检索 · 审批治理</span></div>
                 <div class="arch-node"><b>output-service</b><span>报告产出</span></div>
                 <div class="arch-node hot"><b>integration-service</b><span>MCP · :9000 /mcp</span></div>
+                <div class="arch-node"><b>migrate</b><span>一次性迁移 · 主库 + knowledge</span></div>
               </div>
             </div>
             <div class="arch-arrow">↓ 检索 · 存储 · 事件</div>
@@ -204,7 +234,6 @@
                 <div class="arch-node hot"><b>PostgreSQL 17</b><span>关系 + pgvector 0.8.6 + Apache AGE v1.7.0-rc0 + zhparser</span></div>
                 <div class="arch-node"><b>Redis</b><span>事件总线</span></div>
                 <div class="arch-node"><b>embedding</b><span>Qwen3-Embedding-0.6B + bge-reranker-base · CPU · :8001</span></div>
-                <div class="arch-node"><b>migrate</b><span>一次性迁移 · 主库 + knowledge</span></div>
               </div>
             </div>
           </div>
@@ -212,29 +241,19 @@
 
           <ul class="d-list">
             <li><strong>api-service</strong>：对外网关 / BFF，前端与外部调用从这里进入；</li>
-            <li><strong>cognitive-rt</strong>：认知运行时，围绕项目认知与变更影响分析组织推理流程、维护检查点；</li>
+            <li><strong>auth-service</strong>：用户认证、项目角色与权限边界；</li>
+            <li><strong>cognitive-rt</strong>：认知运行时，围绕项目认知与变更影响分析组织推理流程、维护检查点与 Runtime Wiki；</li>
             <li><strong>ingestion-service</strong>：接住不同来源的项目资料，文档解析用 markitdown、代码结构解析用 tree-sitter；</li>
-            <li><strong>knowledge / index / output</strong>：拆开知识治理、检索索引与结果产出；</li>
+            <li><strong>knowledge-service</strong>：独立知识域，复用 MemLake 成熟的知识存储、图谱、检索、审批与治理能力（适配自 MemLake <code class="inline">c22b50d</code>）；</li>
+            <li><strong>output-service</strong>：报告生成与产出；</li>
             <li><strong>integration-service</strong>：把整套能力封装成 MCP 服务暴露给 AI Agent；</li>
             <li><strong>PostgreSQL 17 + Redis</strong>：关系数据、1024 维向量（pgvector）与知识图谱（Apache AGE）共处一库，中文全文检索由 zhparser 分词支撑；Redis 承载事件流与 WebSocket 广播。</li>
           </ul>
-
-          <div class="sub-head gap-top">
-            <span class="sub-idx">FLOW</span>
-            <h3 class="sub-title">一次变更分析如何发生</h3>
-          </div>
-          <ol class="step-list">
-            <li><span class="step-n">01</span><div><b>多源接入</b><span class="d">压缩包、本地目录、Git 仓库或业务文档进入项目；ingestion 抽取文档与代码结构，建立索引。</span></div></li>
-            <li><span class="step-n">02</span><div><b>项目认知构建</b><span class="d">从资料中形成项目画像、需求、业务规则、架构、模块、决策与风险等知识，并在审阅后进入知识库。</span></div></li>
-            <li><span class="step-n">03</span><div><b>变更影响分析</b><span class="d">围绕一次需求发起 CognitiveSession：检索知识、调用代码/图谱/历史工具、收集证据并逐步推理。</span></div></li>
-            <li><span class="step-n">04</span><div><b>证据链与七维评估</b><span class="d">每条证据保留来源与类型；七个维度分别评估充分度，形成可追溯的评估面板。</span></div></li>
-            <li><span class="step-n">05</span><div><b>报告与 Agent 消费</b><span class="d">生成分析报告并支持检查点恢复；同一套认知也可以通过 MCP 被 AI 编程 Agent 检索和使用。</span></div></li>
-          </ol>
         </section>
 
-        <!-- 04 ENGINEERING HIGHLIGHTS -->
-        <section class="d-sec" id="highlights">
-          <div class="d-sec-head"><span class="d-num">04</span><h2>ENGINEERING <span class="outline">HIGHLIGHTS</span></h2></div>
+        <!-- 05 ENGINEERING -->
+        <section class="d-sec" id="engineering">
+          <div class="d-sec-head"><span class="d-num">05</span><h2>ENGI<span class="outline">NEERING</span></h2></div>
           <p class="d-p">下面四个工程决策，是 ReqRadar 区别于「代码索引 + 聊天框」的核心部分。</p>
 
           <!-- H1 -->
@@ -247,20 +266,20 @@
             <div class="hl-row"><span class="hl-k">Decision</span><p>不引入独立向量库或图数据库，用 PostgreSQL 17 单实例同时承载关系表、pgvector 向量（1024 维）、Apache AGE 属性图与 zhparser 中文全文。</p></div>
             <div class="hl-row"><span class="hl-k">Implementation</span><p><code class="inline">infra/postgres</code> 源码编译 <strong>Apache AGE v1.7.0-rc0</strong> 与 <strong>pgvector v0.8.6</strong> 并启用 zhparser / scws；知识节点、图边与状态流转在同库内完成，检索分别走向量、全文与图遍历。</p></div>
             <div class="hl-row"><span class="hl-k">Trade-offs</span><p>需要维护自定义 PG 镜像，单实例的容量与查询隔离更依赖索引和查询设计；换来更少的存储组件、事务内一致性与可复现的本地部署。</p></div>
-            <div class="hl-row result"><span class="hl-k">Result</span><p>一套 <code class="inline">docker compose</code> 即可拉起完整数据层与多服务；这套「关系 + 向量 + 图」的存储模型后来也被 MemLake 独立继承。</p></div>
+            <div class="hl-row result"><span class="hl-k">Result</span><p>一套 <code class="inline">docker compose</code> 即可拉起完整数据层与多服务；这套「关系 + 向量 + 图」的存储模型也支撑了 ReqRadar 对 MemLake 知识域的融合。</p></div>
           </div>
 
           <!-- H2 -->
           <div class="hl-block">
             <div class="hl-head">
               <span class="hl-num">H / 02</span>
-              <h3 class="hl-title">证据链 + 七维度评估的分析运行时</h3>
+              <h3 class="hl-title">证据链 + 七维度评估的可追溯分析运行时</h3>
             </div>
-            <div class="hl-row"><span class="hl-k">Problem</span><p>只给出一段 LLM 结论无法支撑高风险变更决策：不知道依据是什么，也不知道哪些地方还缺证据。</p></div>
-            <div class="hl-row"><span class="hl-k">Decision</span><p>把一次分析建模为有状态的 CognitiveSession，围绕七个维度持续收集证据，并允许检查点恢复与过程回放。</p></div>
-            <div class="hl-row"><span class="hl-k">Implementation</span><p>cognitive-rt 组织 ReAct 推理与工具调用；七维度为需求理解 / 影响分析 / 风险评估 / 变更管理 / 决策支持 / 证据充分性 / 验证覆盖。事件经 Redis 事件总线推送 WebSocket，前端实时展示证据流、推理步骤与维度面板；会话支持 vN 检查点恢复、事件流查看与报告导出。</p></div>
+            <div class="hl-row"><span class="hl-k">Problem</span><p>只给出一段 LLM 结论无法支撑高风险变更决策：不知道依据是什么，也不知道哪些地方还缺证据，更无法回滚到中间状态复核。</p></div>
+            <div class="hl-row"><span class="hl-k">Decision</span><p>把一次分析建模为有状态的 CognitiveSession，围绕七个维度持续收集证据，并允许检查点恢复、事件回放与会话级 Runtime Wiki 工作记忆。</p></div>
+            <div class="hl-row"><span class="hl-k">Implementation</span><p>cognitive-rt 组织 ReAct 推理与工具调用；七维度为需求理解 / 影响分析 / 风险评估 / 变更管理 / 决策支持 / 证据充分性 / 验证覆盖。事件经 Redis 事件总线推送 WebSocket，前端实时展示证据流、推理步骤与维度面板；会话支持 vN 检查点恢复、事件流查看与报告导出。Runtime Wiki 使用 <code class="inline">runtime_wikis</code> / <code class="inline">runtime_wiki_entries</code> 保存当前 Session 的结构化草稿与发现，与长期知识分表、分生命周期，仅通过显式提炼候选进入知识域。</p></div>
             <div class="hl-row"><span class="hl-k">Trade-offs</span><p>状态机、检查点、事件流与维度评估显著增加运行时和前端复杂度，也会拉长单次分析耗时；换来结论可追溯、可回放、可人工干预。</p></div>
-            <div class="hl-row result"><span class="hl-k">Result</span><p>在本地 E2E 合成任务的界面中，可以同时看到 7 条证据、6/7 维度充分（86%）以及 15 步推理与 v5 检查点；分析结果可导出报告。</p></div>
+            <div class="hl-row result"><span class="hl-k">Result</span><p>在本地运行的示例项目界面中，一份变更分析报告展示了 9 步推理、7 条证据、7/7 维度完整度与风险等级；认知图谱展示 22 个节点与 20 条真实关系。</p></div>
           </div>
 
           <!-- H3 -->
@@ -270,103 +289,122 @@
               <h3 class="hl-title">有边界的 MCP 工具面：让 Agent 用最小权限使用项目认知</h3>
             </div>
             <div class="hl-row"><span class="hl-k">Problem</span><p>AI 编程 Agent 缺少项目级上下文；如果把内部 API 无差别开放给 Agent，写入和审批边界又会失控。</p></div>
-            <div class="hl-row"><span class="hl-k">Decision</span><p>用独立 integration-service 暴露 FastMCP 服务（Streamable HTTP，<code class="inline">/mcp</code>），按角色与 scope 裁剪工具面，读写分离、写操作进入候选与审批流。</p></div>
-            <div class="hl-row"><span class="hl-k">Implementation</span><p>Dev Key 默认只开放读取工具，授予 write scope 后才可调用 <code class="inline">propose_knowledge</code> / <code class="inline">update_knowledge</code>；审批、画像重建、向量重建与 Key 管理留在 Web 侧；MCP 响应受字符预算节流（默认 8192），工具调用可审计。</p></div>
+            <div class="hl-row"><span class="hl-k">Decision</span><p>用独立 integration-service 暴露 FastMCP 服务（Streamable HTTP，<code class="inline">/mcp</code>），按绑定项目的 Access Key、角色与 scope 裁剪工具面，读写分离、写操作进入候选与审批流。</p></div>
+            <div class="hl-row"><span class="hl-k">Implementation</span><p>MCP 请求必须携带绑定项目的 Access Key，工具可见范围由 Key 绑定的角色与 scopes 决定；审批、画像重建、向量重建与 Key 管理留在 Web 侧；MCP 响应受字符预算节流，工具调用可审计。</p></div>
             <div class="hl-row"><span class="hl-k">Trade-offs</span><p>默认读多写少增加了接入配置与权限理解成本；换来更清晰的权限边界和更可控的上下文长度。</p></div>
-            <div class="hl-row result"><span class="hl-k">Result</span><p>MCP 管理页当前暴露 <strong>21 个工具</strong>，并给出推荐 Dev 工作流：<code class="inline">get_project_info</code> → <code class="inline">search_knowledge</code> → <code class="inline">analyze_impact_scope</code> → <code class="inline">propose_knowledge</code> → 查询审批状态。</p></div>
+            <div class="hl-row result"><span class="hl-k">Result</span><p>integration-service 当前注册 <strong>21 个 MCP 工具</strong>，覆盖项目信息、项目认知、知识检索、影响分析、知识提案 / 更新、审批状态与分析报告读取，例如 <code class="inline">get_project_info</code> → <code class="inline">search_knowledge</code> → <code class="inline">analyze_impact_scope</code> → <code class="inline">propose_knowledge</code>。</p></div>
           </div>
 
           <!-- H4 -->
           <div class="hl-block">
             <div class="hl-head">
               <span class="hl-num">H / 04</span>
-              <h3 class="hl-title">可治理的项目知识体系，并与 MemLake 互通</h3>
+              <h3 class="hl-title">可治理的项目知识体系，并与 MemLake 融合</h3>
             </div>
             <div class="hl-row"><span class="hl-k">Problem</span><p>项目知识会过期、冲突、真假难辨；没有治理机制的知识库很快会变成新的信息垃圾场。</p></div>
-            <div class="hl-row"><span class="hl-k">Decision</span><p>每条知识都带类型、来源、置信度与新鲜度状态，写入走候选与审批流程，保留人工验证与变更审计。</p></div>
-            <div class="hl-row"><span class="hl-k">Implementation</span><p>12 类知识节点（项目画像、需求、模块、约束、术语、风险、事件、决策、代码、方案、设计意图、踩坑）与关系边；区分事实、推断与人工确认，支持待审队列、活跃 / 已替代 / 已废弃 / 过期 / 冲突状态与变更记录；认知图谱提供社区图谱、关系探索、层级视图；支持导入 MemLake 备份做迁移与互通验证。</p></div>
+            <div class="hl-row"><span class="hl-k">Decision</span><p>在 ReqRadar 内部形成唯一长期知识域：吸收 MemLake 已成熟的知识存储、图谱、检索、审批与治理能力，但保留 ReqRadar 自己的项目 ID、身份、角色与 MCP 入口；MemLake 继续作为通用知识基础设施独立发展。</p></div>
+            <div class="hl-row"><span class="hl-k">Implementation</span><p>知识注册表包含 <strong>12 类知识节点</strong>（MemLake 的 7 类 + ReqRadar 新增的模块画像、约束、术语、风险、事件）与 <strong>19 类关系边</strong>；区分事实、推断与人工确认，支持待审队列、活跃 / 已替代 / 已废弃 / 过期 / 冲突状态与变更审计；认知图谱提供社区图谱、关系探索与层级视图；<code class="inline">scripts/import_memlake.py</code> 支持从 MemLake 备份一次性导入知识。</p></div>
             <div class="hl-row"><span class="hl-k">Trade-offs</span><p>审批与治理增加写入摩擦，图谱完整性依赖持续维护；换来知识可追溯、可纠错、可随项目演进。</p></div>
-            <div class="hl-row result"><span class="hl-k">Result</span><p>项目知识库可查看待审批、变更记录与图谱质量；MemLake 归档的知识可以导入 ReqRadar 重建项目知识，用于跨项目迁移验证。</p></div>
+            <div class="hl-row result"><span class="hl-k">Result</span><p>示例项目中可以看到 22 个认知节点、20 条真实关系与待审批候选队列；项目知识库支持待审、变更审计、图谱探索与知识管理。</p></div>
           </div>
         </section>
 
-        <!-- 05 PRODUCT SCREENSHOTS -->
+        <!-- 06 WORKFLOW -->
+        <section class="d-sec" id="workflow">
+          <div class="d-sec-head"><span class="d-num">06</span><h2>WORK<span class="outline">FLOW</span></h2></div>
+          <p class="d-p">一次完整的真实使用流程：给 Agent 一个真实软件需求 → 获取项目背景 → 理解相关业务规则 → 分析代码与知识关系 → 识别变更影响 → 输出风险和实施依据。</p>
+          <ol class="step-list">
+            <li><span class="step-n">01</span><div><b>创建项目并接入数据源</b><span class="d">支持 Git 仓库、本地目录、压缩包上传、业务文档或非代码项目；文档与代码结构经 ingestion 抽取并建立索引。</span></div></li>
+            <li><span class="step-n">02</span><div><b>构建项目认知</b><span class="d">生成七维项目画像（身份与背景、业务领域、架构、技术与代码、数据与集成、工程治理、运行与演进）、模块与代码结构、知识资产；AI 推断以候选形式进入待审队列。</span></div></li>
+            <li><span class="step-n">03</span><div><b>提交变更需求</b><span class="d">在项目工作空间的「变更分析」中新建分析：选择项目、输入需求描述或粘贴需求文档、选择分析深度（快速 / 标准 / 深度），可附加文件。</span></div></li>
+            <li><span class="step-n">04</span><div><b>运行可追溯分析</b><span class="d">CognitiveSession 检索项目知识、调用代码 / 图谱 / 历史工具，收集证据并逐步推理；七维评估面板持续显示充分度，过程可回放，检查点可恢复，Runtime Wiki 记录会话工作记忆。</span></div></li>
+            <li><span class="step-n">05</span><div><b>查看报告与发布版本</b><span class="d">生成结构化分析报告（报告概况、决策摘要、影响分析、风险评估、验证要点、实施建议），支持下载 Markdown 与版本发布记录。</span></div></li>
+            <li><span class="step-n">06</span><div><b>知识沉淀与 Agent 消费</b><span class="d">分析产出的知识经 outbox 进入待审队列，审批后进入长期知识域；同一套项目认知通过 MCP 被 AI 编程 Agent 检索、探索关系与发起影响分析。</span></div></li>
+          </ol>
+        </section>
+
+        <!-- 07 SCREENSHOTS / DEMO -->
         <section class="d-sec" id="screenshots">
-          <div class="d-sec-head"><span class="d-num">05</span><h2>PRODUCT <span class="outline">SCREENSHOTS</span></h2></div>
+          <div class="d-sec-head"><span class="d-num">07</span><h2>SCREENSHOTS / <span class="outline">DEMO</span></h2></div>
           <p class="d-p">
-            以下截图来自本地运行的 ReqRadar v2 开发实例，均使用 E2E 合成测试项目数据，不包含真实业务信息。点击任意截图可查看大图。
+            以下截图来自本地运行的 ReqRadar 最新版本（<code class="inline">master @ a7884b3</code>，采集于 2026-12-30），
+            全部使用虚拟示例项目「示例项目 · 云客服知识库」的合成数据，不包含真实业务信息。点击任意截图可查看大图。
           </p>
           <div class="gallery">
             <figure class="shot-card">
-              <button class="shot-btn" type="button" data-lightbox data-full="/assets/shots/reqradar-analysis.png" data-caption="REQRADAR — 分析会话：证据链与七维度评估（E2E 测试项目）">
-                <img src="/assets/shots/reqradar-analysis.png" width="1184" height="880" loading="lazy" decoding="async" alt="ReqRadar 分析会话界面：左侧为证据卡片与推理步骤，右侧七维度分析面板显示 6/7 维度充分、总体进度 86%">
+              <button class="shot-btn" type="button" data-lightbox data-full="/assets/shots/reqradar-cognition.png" data-caption="REQRADAR — 项目认知全景：七维覆盖与核心认知实体（示例项目 · 合成数据）">
+                <img src="/assets/shots/reqradar-cognition.png" width="1600" height="1200" loading="lazy" decoding="async" alt="ReqRadar 项目认知全景界面：示例项目维度覆盖 5/7、认知节点 22，展示维度覆盖与缺失、认知质量审计和核心认知实体">
               </button>
               <figcaption>
-                <span><b>FIG. 01 / 分析会话</b> — 证据链与七维度评估 · E2E 客服知识库回归任务（6/7 维度充分 · 86%）</span>
+                <span><b>FIG. 01 / 项目认知</b> — 七维覆盖 5/7、认知节点 22、核心认知实体与待审候选（合成示例项目）</span>
                 <span class="hint">CLICK TO ENLARGE ↗</span>
               </figcaption>
             </figure>
             <div class="gallery-pair">
               <figure class="shot-card">
-                <button class="shot-btn" type="button" data-lightbox data-full="/assets/shots/reqradar-graph.png" data-caption="REQRADAR — 认知图谱：22 个节点与 20 条真实关系（E2E 测试项目）">
-                  <img src="/assets/shots/reqradar-graph.png" width="1184" height="880" loading="lazy" decoding="async" alt="ReqRadar 认知图谱界面：22 个知识节点与 20 条真实关系，按节点类型配色，右侧显示图谱概览与关系类型">
+                <button class="shot-btn" type="button" data-lightbox data-full="/assets/shots/reqradar-graph.png" data-caption="REQRADAR — 关系图谱：22 个节点与 20 条真实关系（示例项目 · 合成数据）">
+                  <img src="/assets/shots/reqradar-graph.png" width="1600" height="1200" loading="lazy" decoding="async" alt="ReqRadar 关系图谱界面：示例项目 22 个知识节点、20 条真实关系，右侧显示图谱概览、节点类型与关系类型">
                 </button>
                 <figcaption>
-                  <span><b>FIG. 02 / 认知图谱</b> — 22 个节点、20 条真实关系</span>
+                  <span><b>FIG. 02 / 关系图谱</b> — 22 个节点、20 条真实关系，支持社区图谱 / 关系探索 / 层级视图</span>
                   <span class="hint">CLICK ↗</span>
                 </figcaption>
               </figure>
               <figure class="shot-card">
-                <button class="shot-btn" type="button" data-lightbox data-full="/assets/shots/reqradar-blueprint.png" data-caption="REQRADAR — 认知蓝图：七维覆盖与需求 / 约束条目（E2E 测试项目）">
-                  <img src="/assets/shots/reqradar-blueprint.png" width="1184" height="880" loading="lazy" decoding="async" alt="ReqRadar 认知蓝图界面：七维度覆盖 5/7，展示项目画像与业务领域下的需求、约束知识卡片">
+                <button class="shot-btn" type="button" data-lightbox data-full="/assets/shots/reqradar-report.png" data-caption="REQRADAR — 变更分析报告：证据清单与报告信息（示例项目 · 合成数据）">
+                  <img src="/assets/shots/reqradar-report.png" width="1600" height="1200" loading="lazy" decoding="async" alt="ReqRadar 变更分析报告界面：示例项目分析报告显示风险等级高、9 步推理、7 条证据、7/7 维度完整度，以及右侧证据清单">
                 </button>
                 <figcaption>
-                  <span><b>FIG. 03 / 认知蓝图</b> — 七维覆盖 5/7 与知识条目</span>
+                  <span><b>FIG. 03 / 变更分析报告</b> — 风险等级、9 步推理、7 条证据、7/7 维度完整度</span>
                   <span class="hint">CLICK ↗</span>
                 </figcaption>
               </figure>
             </div>
           </div>
-          <p class="gallery-note">SCREENSHOTS — LOCAL REQRADAR INSTANCE · E2E SYNTHETIC TEST DATA · CLICK TO ENLARGE</p>
+          <p class="gallery-note">SCREENSHOT LOG — SOURCE: LOCAL REQRADAR INSTANCE · MASTER @ a7884b3 · CAPTURED 2026-12-30 · VIRTUAL DEMO PROJECT (SYNTHETIC DATA)</p>
         </section>
 
-        <!-- 06 TECHNOLOGY STACK -->
-        <section class="d-sec" id="stack">
-          <div class="d-sec-head"><span class="d-num">06</span><h2>TECHNOLOGY <span class="outline">STACK</span></h2></div>
-          <table class="spec-table">
-            <tbody>
-              <tr><th>BACKEND</th><td><strong>Python ≥ 3.12</strong> · FastAPI · Uvicorn · SQLAlchemy 2（async）· Alembic · asyncpg / psycopg3</td></tr>
-              <tr><th>DATABASE</th><td><strong>PostgreSQL 17</strong>（源码编译 <strong>Apache AGE v1.7.0-rc0</strong> 图数据库 + <strong>pgvector v0.8.6</strong> + zhparser / scws 中文分词）· Redis</td></tr>
-              <tr><th>AI / 检索</th><td><strong>Qwen3-Embedding-0.6B</strong> + <strong>bge-reranker-base</strong>，1024 维，独立 CPU Embedding 服务 · pgvector 向量检索 · AGE 图遍历</td></tr>
-              <tr><th>MCP</th><td>FastMCP ≥ 4.0.0b1，通过 integration-service 暴露 <code class="inline">/mcp</code></td></tr>
-              <tr><th>FRONTEND</th><td><strong>React 19 + Vite 8 + TypeScript</strong> · Ant Design 6 · ECharts · react-router · Nginx</td></tr>
-              <tr><th>DEPLOY</th><td>Docker Compose 多服务编排 · 可选 Traefik 边缘网关（profile <code class="inline">edge</code>）</td></tr>
-            </tbody>
-          </table>
+        <!-- 08 VALIDATION -->
+        <section class="d-sec" id="validation">
+          <div class="d-sec-head"><span class="d-num">08</span><h2>VALI<span class="outline">DATION</span></h2></div>
+          <p class="d-lead">以下内容来自当前仓库代码与本地运行实例的核对，不包含未经验证的性能数字或评测结论。</p>
+          <ul class="d-list">
+            <li><strong>运行验证</strong> —— 本地 ReqRadar v2 实例（2026-12-30 重建的前端）运行正常；截图覆盖项目认知、关系图谱与变更分析报告三个核心页面，数据全部来自虚拟示例项目。</li>
+            <li><strong>代码核对</strong> —— 七维度名称来自前端 <code class="inline">constants/statusMappings.ts</code>；21 个 MCP 工具来自 <code class="inline">services/integration/mcp_tools.py</code> 的工具注册；12 类节点与 19 类关系来自 <code class="inline">knowledge_svc/knowledge/registry.py</code>；Runtime Wiki 表结构与只读查询接口来自迁移与 <code class="inline">services/api</code>。</li>
+            <li><strong>融合核对</strong> —— <code class="inline">knowledge_svc</code> 标注适配自 MemLake <code class="inline">c22b50d</code>；<code class="inline">scripts/import_memlake.py</code> 支持从 MemLake 备份导入知识数据。</li>
+            <li><strong>测试现状</strong> —— 仓库包含后端 pytest 与前端 Vitest 测试；本次网站更新未重新运行完整测试套件，因此不在此声明全部通过。</li>
+          </ul>
+          <div class="d-callout">
+            <span class="mono">CURRENT LIMITS</span>
+            当前版本为 <code class="inline">v2.0.0-alpha</code>；按产品纲领，面向真实变更任务的 15–30 题评测集与三组对照实验仍在规划 / 推进中，暂无公开评测数据。
+            Runtime Wiki 目前通过后端与只读 API 提供，Web 界面尚未单独提供完整视图；示例截图仅代表合成示例项目，不代表真实业务项目效果。
+          </div>
         </section>
 
-        <!-- 07 OPEN SOURCE -->
+        <!-- 09 OPEN SOURCE -->
         <section class="d-sec" id="open-source">
-          <div class="d-sec-head"><span class="d-num">07</span><h2>OPEN <span class="outline">SOURCE</span></h2></div>
+          <div class="d-sec-head"><span class="d-num">09</span><h2>OPEN <span class="outline">SOURCE</span></h2></div>
           <p class="d-p">
             ReqRadar 以 MIT 协议开源。仓库提供本地全量运行的覆盖配置 <code class="inline">docker-compose.local.yml</code>：
             使用独立的数据卷和一组低冲突端口，不读取旧数据；首次启动时由一次性的 <code class="inline">migrate</code> 服务自动完成主库与 knowledge 库迁移。
           </p>
           <div class="code-label"><span>TERMINAL</span><span>REPO ROOT</span></div>
-          <pre class="code-block"><span class="g">docker compose</span> -f docker-compose.yml -f docker-compose.local.yml up -d</pre>
+          <pre class="code-block"><span class="g">cp</span> .env.example .env
+<span class="g">docker compose</span> -f docker-compose.yml -f docker-compose.local.yml up -d</pre>
           <ul class="d-list">
-            <li><strong>Web 工作台</strong>：<code class="inline">http://localhost:28080</code></li>
+            <li><strong>Web 工作台</strong>：<code class="inline">http://localhost:28080/app/v2/</code></li>
             <li><strong>API 直连</strong>：<code class="inline">http://localhost:28000</code>（仅本机回环）</li>
             <li><strong>MCP</strong>：<code class="inline">http://localhost:29000/mcp</code>（仅本机回环）</li>
             <li><strong>PostgreSQL</strong>：<code class="inline">127.0.0.1:25432</code>，库名 <code class="inline">reqradar</code></li>
           </ul>
           <p class="d-p">
+            启动前需修改 <code class="inline">.env</code> 中的 <code class="inline">LLM_API_KEY</code>，并替换 <code class="inline">JWT_SECRET</code>、<code class="inline">INTERNAL_API_KEY</code> 与管理员密码等部署密钥。
             默认关闭 Traefik，由 frontend 的 Nginx 统一代理；需要边缘网关时追加 <code class="inline">--profile edge</code>。
-            更多环境变量、模型镜像与启动参数见仓库内的 compose 配置与文档。
+            详细步骤见仓库 <code class="inline">docs/getting-started.md</code> 与 <code class="inline">docs/mcp.md</code>。
           </p>
           <div class="d-callout">
             <span class="mono">RELATED PROJECT</span>
-            <a href="/projects/memlake/">MemLake — 面向 AI Agent 的共享知识基础设施 →</a>
+            <a href="/projects/memlake/">MemLake — 面向研发团队的共享知识基础设施 →</a>
           </div>
         </section>
 
@@ -376,7 +414,7 @@
     <a class="next-project" href="/projects/memlake/">
       <div class="next-inner">
         <div>
-          <span class="next-kicker">NEXT PROJECT — 02 / 04 · SHARED KNOWLEDGE INFRASTRUCTURE</span>
+          <span class="next-kicker">NEXT PROJECT — 02 / 05 · CORE PROJECT</span>
           <span class="next-name">MEMLAKE</span>
         </div>
         <span class="next-arrow" aria-hidden="true">→</span>
